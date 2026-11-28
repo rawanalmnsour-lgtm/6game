@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة المهارات الرقمية - الصف السادس - الابتدائية 77</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f0fdf4 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.08);
+        }
+        .correct-anim { animation: pulse-green 0.4s ease-in-out; }
+        .wrong-anim { animation: shake-red 0.4s ease-in-out; }
+        @keyframes pulse-green { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        @keyframes shake-red { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6">
+
+    <div class="w-full max-w-2xl glass-card rounded-3xl p-5 sm:p-8 relative overflow-hidden my-4 border-indigo-100">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col items-center mb-6 text-center border-b pb-4 border-gray-100">
+            <div class="flex items-center justify-between w-full mb-3 px-1">
+                <span class="text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">الابتدائية ٧٧ 🏫</span>
+                <span class="text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">المهارات الرقمية 💻</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-indigo-900 mt-1">اختبار الفترة (الفصل الأول)</h1>
+            <p class="text-gray-600 text-xs sm:text-sm mt-1 font-semibold">الصف السادس الابتدائي • المعلمة: <span class="text-indigo-700 font-bold">أ. روان المنصور</span> ✨</p>
+        </div>
+
+        <!-- SCREEN 1: Start -->
+        <div id="start-screen" class="space-y-6">
+            <div class="bg-gradient-to-r from-indigo-600 to-emerald-600 p-6 rounded-2xl text-white text-center shadow-md relative overflow-hidden">
+                <i class="fas fa-cube text-amber-300 text-4xl mb-3 animate-bounce"></i>
+                <h2 class="text-xl sm:text-2xl font-bold mb-2">أهلاً بكِ يا بطلة المهارات الرقمية! 🚀</h2>
+                <p class="text-sm opacity-95">استعدي لتحدي النمذجة ثلاثية الأبعاد ومعادلات إكسل الرائعة!</p>
+            </div>
+
+            <form id="student-form" class="space-y-4">
+                <div>
+                    <label class="block text-gray-800 font-bold mb-2 text-right text-sm">اسم الطالبة: <span class="text-red-500">*</span></label>
+                    <input type="text" id="student-name" required placeholder="أدخلي اسمكِ الثلاثي..." class="w-full px-4 py-3.5 rounded-xl border-2 border-indigo-100 focus:border-indigo-500 focus:outline-none transition-colors text-right font-semibold bg-white shadow-sm">
+                </div>
+
+                <div>
+                    <label class="block text-gray-800 font-bold mb-2 text-right text-sm">الصف: <span class="text-red-500">*</span></label>
+                    <select id="student-class" required class="w-full px-4 py-3.5 rounded-xl border-2 border-indigo-100 focus:border-indigo-500 focus:outline-none transition-colors text-right font-semibold bg-white shadow-sm cursor-pointer">
+                        <option value="سادس / 1">سادس / 1</option>
+                        <option value="سادس / 2">سادس / 2</option>
+                        <option value="سادس / 3">سادس / 3</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-xl shadow-lg transition-all text-lg flex items-center justify-center gap-2">
+                    <span>ابدأي التحدي واللعب</span>
+                    <i class="fas fa-play text-amber-300"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- SCREEN 2: Quiz -->
+        <div id="quiz-screen" class="hidden space-y-5">
+            <div class="flex items-center justify-between bg-indigo-50/80 p-3.5 rounded-2xl border border-indigo-100 text-xs sm:text-sm">
+                <div><span class="text-gray-500 text-[11px] block">الطالبة:</span><span id="display-student-name" class="font-bold text-indigo-900"></span></div>
+                <div><span class="text-gray-500 text-[11px] block">التقدم:</span><span id="question-number" class="font-bold text-emerald-700">1 / 20</span></div>
+                <div><span class="text-gray-500 text-[11px] block">النقاط:</span><span id="current-score" class="font-extrabold text-amber-600 text-base">0</span></div>
+            </div>
+
+            <div class="w-full bg-gray-100 h-3 rounded-full overflow-hidden p-0.5 border border-gray-200">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="question-card" class="bg-white p-5 sm:p-6 rounded-2xl border-2 border-indigo-100 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="bg-indigo-100 text-indigo-900 text-xs font-extrabold px-3 py-1 rounded-full" id="question-type-badge">سؤال</span>
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">الدرجة: 1</span>
+                </div>
+                
+                <h3 id="question-text" class="text-base sm:text-lg font-extrabold text-gray-800 text-right mb-5"></h3>
+
+                <div id="visual-container" class="hidden mb-5 text-center bg-gray-50 p-4 rounded-xl border border-gray-200">
+                    <div id="visual-content" class="flex justify-center items-center"></div>
+                </div>
+
+                <div id="options-container" class="space-y-3"></div>
+                <div id="feedback-message" class="hidden mt-4 p-3.5 rounded-xl text-center font-bold text-sm"></div>
+            </div>
+
+            <button id="next-btn" class="hidden w-full bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2">
+                <span>السؤال التالي</span>
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <!-- SCREEN 3: Result -->
+        <div id="result-screen" class="hidden text-center space-y-6 py-2">
+            <div id="result-icon-bg" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-2 text-white text-5xl shadow-xl">
+                <i id="result-icon" class="fas fa-trophy"></i>
+            </div>
+
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-gray-800 mb-1" id="result-title">النتيجة النهائية</h2>
+                <p class="text-gray-600 text-sm font-semibold">أحسنتِ إتمام الاختبار!</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-indigo-50 to-emerald-50 p-6 rounded-2xl border border-indigo-200 space-y-3 shadow-inner">
+                <p class="text-gray-700 font-bold">مجموع درجات الطالبة <span id="final-student-name" class="text-indigo-900 underline"></span>:</p>
+                <div class="text-4xl sm:text-5xl font-black text-emerald-600" id="final-score-text">0 / 20</div>
+                <div class="inline-block bg-white px-4 py-1.5 rounded-full text-sm font-bold text-indigo-800 border border-indigo-200 shadow-sm" id="percentage-text">النسبة المئوية: 0%</div>
+            </div>
+
+            <div id="reinforcement-box" class="p-4 rounded-xl font-bold text-sm bg-amber-50 text-amber-900 border border-amber-200 flex items-center justify-center gap-2 shadow-sm">
+                <i class="fas fa-volume-up text-amber-600 animate-pulse text-lg"></i>
+                <span id="voice-message-text">تشغيل التعزيز الصوتي...</span>
+            </div>
+
+            <div class="text-xs text-gray-500 font-bold">معلمة المادة: أ. روان المنصور • الابتدائية ٧٧</div>
+
+            <button onclick="location.reload()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2">
+                <i class="fas fa-redo"></i>
+                <span>إعادة الاختبار</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const quizData = [
+            { type: 'mcq', question: 'الشكل ......... الأبعاد هو شكل مسطح ذو بعدين وهما الطول والعرض:', options: ['الثنائي', 'الثلاثي', 'الرباعي'], correct: 0 },
+            { type: 'mcq', question: 'برنامج نمذجة ثلاثية الأبعاد وسهل الاستخدام يسمح بإنشاء التصميمات بأدوات بسيطة:', options: ['إكسل', 'تينكركاد', 'وورد'], correct: 1 },
+            { type: 'mcq', question: 'من الأمثلة على الأشكال الثلاثية الأبعاد:', options: ['المربع', 'الإسطوانة', 'المثلث'], correct: 1 },
+            { type: 'mcq', question: 'يرمز لعملية الضرب في برنامج إكسل بالرمز:', options: ['*', '+', '&'], correct: 0 },
+            { type: 'mcq', question: 'الأولوية الأولى في تنفيذ العمليات الحسابية في إكسل تكون لـ:', options: ['الأقواس', 'الأس', 'الجمع'], correct: 0 },
+            { type: 'mcq', question: 'العمليات الحسابية في إكسل تنفذ بطريقة:', options: ['عشوائية', 'ترتيب أولوية معين', 'لا يمكن تنفيذ عمليات الحساب في إكسل'], correct: 1 },
+            { type: 'mcq', question: 'في تينكركاد تفيد أداة ......... بإنشاء نسخ متعددة من الشكل بسرعة:', options: ['النسخ والمضاعفة', 'التجميع', 'المحاذاة'], correct: 0 },
+            { type: 'tf', question: 'من الممكن تغيير الألوان في برنامج تينكركاد.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 0 },
+            { type: 'tf', question: 'الأشكال الصلبة هي أشكال بها فتحة أو فراغ أو ثقب.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 1 },
+            { type: 'tf', question: 'من تطبيقات النمذجة ثلاثية الأبعاد التصاميم المعمارية مثل تصاميم المنازل.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 0 },
+            { type: 'tf', question: 'تنفذ العمليات الحسابية في الحاسب من اليمين إلى اليسار.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 1 },
+            { type: 'tf', question: 'إذا حذفت الرمز = في إكسل فسيتم التعامل مع المعادلة بأنها نص ولن يتم إجراء حسابات.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 0 },
+            { type: 'tf', question: 'يعتمد اختيار المخطط البياني على نوع البيانات المقدمة في إكسل.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 0 },
+            { type: 'tf', question: 'تستخدم الأقواس لتغيير ترتيب أولوية العمليات الحسابية في إكسل.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 0 },
+            { type: 'tf', question: 'برنامج تينكركاد مجاني الاستخدام.', options: ['صواب ( √ )', 'خطأ ( × )'], correct: 0 },
+            { type: 'sym', question: 'ما المعنى والمقصود بالرمز الحسابي ( + ) في إكسل؟', options: ['جمع', 'طرح', 'ضرب', 'قسمة'], correct: 0 },
+            { type: 'sym', question: 'ما المعنى والمقصود بالرمز الحسابي ( * ) في إكسل؟', options: ['ضرب', 'قسمة', 'أس', 'طرح'], correct: 0 },
+            { type: 'sym', question: 'ما المعنى والمقصود بالرمز الحسابي ( / ) في إكسل؟', options: ['قسمة', 'ضرب', 'جمع', 'أس'], correct: 0 },
+            { type: 'visual', question: 'ما نوع الشكل التالي (مكعب 📦):', icon: 'fa-cube text-indigo-600 text-6xl', options: ['ثلاثي الأبعاد', 'ثنائي الأبعاد'], correct: 0 },
+            { type: 'visual', question: 'ما نوع الشكل التالي (مربع 🔲):', icon: 'fa-square text-emerald-600 text-6xl', options: ['ثنائي الأبعاد', 'ثلاثي الأبعاد'], correct: 0 }
+        ];
+
+        let currentQuestionIndex = 0, score = 0, studentName = '', studentClass = '', answered = false;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.connect(gain); gain.connect(audioCtx.destination);
+            if (type === 'correct') {
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(130, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.2);
+            }
+        }
+
+        function speakMessage(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ar-SA'; window.speechSynthesis.speak(u);
+            }
+        }
+
+        document.getElementById('student-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            studentName = document.getElementById('student-name').value.trim();
+            studentClass = document.getElementById('student-class').value;
+            document.getElementById('display-student-name').textContent = `${studentName} (${studentClass})`;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            loadQuestion();
+        });
+
+        function loadQuestion() {
+            answered = false;
+            document.getElementById('feedback-message').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('visual-container').classList.add('hidden');
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const q = quizData[currentQuestionIndex];
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('question-number').textContent = `${currentQuestionIndex + 1} / ${quizData.length}`;
+            document.getElementById('progress-bar').style.width = `${(currentQuestionIndex / quizData.length) * 100}%`;
+
+            if (q.type === 'visual') {
+                document.getElementById('visual-container').classList.remove('hidden');
+                document.getElementById('visual-content').innerHTML = `<i class="fas ${q.icon}"></i>`;
+            }
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-right p-3.5 rounded-xl border-2 border-gray-100 bg-white hover:border-indigo-300 hover:bg-indigo-50 transition-all font-semibold text-gray-800 flex items-center justify-between shadow-sm';
+                btn.onclick = () => selectOption(idx, btn);
+                btn.innerHTML = `<span>${idx + 1}. ${opt}</span><i class="far fa-circle text-gray-300"></i>`;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+            const allBtns = document.getElementById('options-container').querySelectorAll('button');
+            const feedback = document.getElementById('feedback-message');
+
+            allBtns.forEach(btn => btn.disabled = true);
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('current-score').textContent = score;
+                playSound('correct');
+                selectedBtn.className = 'w-full text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 flex items-center justify-between correct-anim';
+                selectedBtn.querySelector('i').className = 'fas fa-check-circle text-emerald-600 text-xl';
+                feedback.textContent = 'إجابة صحيحة! أحسنتِ يا بطلة 🌟';
+                feedback.className = 'mt-4 p-3.5 rounded-xl text-center font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 block';
+            } else {
+                playSound('wrong');
+                selectedBtn.className = 'w-full text-right p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-rose-900 flex items-center justify-between wrong-anim';
+                selectedBtn.querySelector('i').className = 'fas fa-times-circle text-rose-600 text-xl';
+                allBtns[q.correct].className = 'w-full text-right p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-900 flex items-center justify-between';
+                allBtns[q.correct].querySelector('i').className = 'fas fa-check-circle text-emerald-600 text-xl';
+                feedback.textContent = 'إجابة خاطئة! الإجابة الصحيحة باللون الأخضر. 💡';
+                feedback.className = 'mt-4 p-3.5 rounded-xl text-center font-bold bg-rose-100 text-rose-900 border border-rose-200 block';
+            }
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) loadQuestion();
+            else showResults();
+        });
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            const percentage = Math.round((score / quizData.length) * 100);
+            document.getElementById('final-student-name').textContent = `${studentName} (${studentClass})`;
+            document.getElementById('final-score-text').textContent = `${score} / ${quizData.length}`;
+            document.getElementById('percentage-text').textContent = `النسبة المئوية: ${percentage}%`;
+
+            let voiceMsg = '';
+            if (percentage >= 90) {
+                voiceMsg = `ماشاء الله يا ${studentName}! نتيجة متميزة ودرجة كاملة، أفتخر بكِ جداً طالبتي المبدعة! تحيات معلمتك روان المنصور.`;
+            } else {
+                voiceMsg = `أحسنتِ المحاولة يا ${studentName}! مراجعة بسيطة للدروس وستحصلين على العلامة الكاملة بالتأكيد!`;
+            }
+            document.getElementById('voice-message-text').textContent = voiceMsg;
+            speakMessage(voiceMsg);
+        }
+    </script>
+</body>
+</html>
