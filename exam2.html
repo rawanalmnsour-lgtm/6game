@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبري معلوماتك | المهارات الرقمية للصف السادس - أ. روان المنصور</title>
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية واضحة وأنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* متغيرات الألوان الحماسية لطالبات الصف السادس في المهارات الرقمية */
+        :root {
+            --violet: #7c3aed;
+            --cyan: #06b6d4;
+            --coral: #f43f5e;
+            --gold: #f59e0b;
+            --emerald: #10b981;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #ede9fe 0%, #cffafe 35%, #ffe4e6 70%, #fef3c7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* خلفية زخرفية متحركة بأيقونات رقمية لطيفة */
+        .floating-shapes {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.14;
+            animation: floatShape 12s infinite ease-in-out;
+        }
+
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-26px) rotate(14deg); }
+        }
+
+        /* أزرار تفاعلية ثلاثية الأبعاد */
+        .btn-3d {
+            transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 0 rgba(15, 23, 42, 0.16);
+        }
+
+        .btn-3d:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 rgba(15, 23, 42, 0.18);
+        }
+
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(15, 23, 42, 0.16);
+        }
+
+        /* حركات الظهور والاهتزاز والتوهج */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.93) translateY(14px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-pop {
+            animation: popIn 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes shakeErr {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .animate-shake {
+            animation: shakeErr 0.45s ease-in-out;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.35); }
+            50% { box-shadow: 0 0 26px 8px rgba(6, 182, 212, 0.25); }
+        }
+
+        .glow-card {
+            animation: glowPulse 3.2s infinite;
+        }
+
+        /* كانفاس القصاصات الاحتفالية */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* تصميم شهادة التفوق */
+        .certificate-paper {
+            background: radial-gradient(circle at center, #ffffff 60%, #fffbeb 100%);
+            border: 12px double #d97706;
+            box-shadow: 0 22px 55px rgba(15, 23, 42, 0.15), inset 0 0 35px rgba(245, 158, 11, 0.16);
+            position: relative;
+        }
+
+        .certificate-title {
+            font-family: 'Amiri', serif;
+        }
+
+        /* إعدادات الطباعة لإظهار الشهادة بوضوح مثالي */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-printable, #certificate-printable * {
+                visibility: visible;
+            }
+            #certificate-printable {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 24px;
+                box-shadow: none !important;
+                border: 10px double #d97706 !important;
+                background: #ffffff !important;
+                display: flex !important;
+                flex-direction: column;
+                justify-content: space-between;
+                z-index: 9999;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 relative">
+
+    <!-- كانفاس القصاصات الملونة للاحتفال -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- عناصر خلفية زخرفية -->
+    <div class="floating-shapes" aria-hidden="true">
+        <div class="shape text-6xl top-10 right-10" style="animation-delay: 0s;">🗄️</div>
+        <div class="shape text-5xl top-1/4 left-12" style="animation-delay: 2s;">📊</div>
+        <div class="shape text-6xl bottom-20 right-16" style="animation-delay: 4s;">🧩</div>
+        <div class="shape text-5xl bottom-1/3 left-10" style="animation-delay: 1s;">🔢</div>
+        <div class="shape text-5xl top-1/2 right-1/4" style="animation-delay: 3s;">🐔</div>
+        <div class="shape text-6xl top-16 left-1/3" style="animation-delay: 5s;">🏆</div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="relative z-20 max-w-5xl mx-auto pt-4 px-4 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3 bg-white/95 backdrop-blur-md px-4 py-2 rounded-2xl shadow-md border-2 border-violet-200">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-violet-600 via-cyan-500 to-amber-400 flex items-center justify-center text-white text-2xl shadow">
+                💡
+            </div>
+            <div>
+                <h1 class="font-black text-violet-950 text-base sm:text-lg leading-tight">اختبري معلوماتك</h1>
+                <p class="text-xs text-rose-600 font-extrabold">الصف السادس • الابتدائية ٧٧ • أ. روان المنصور</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- زر لوحة الشرف -->
+            <button onclick="openLeaderboard()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold px-4 py-2.5 rounded-2xl flex items-center gap-2 text-sm sm:text-base border-2 border-amber-300">
+                <span>🏆</span>
+                <span>لوحة الشرف</span>
+            </button>
+
+            <!-- زر كتم أو تشغيل الصوت -->
+            <button id="sound-toggle-btn" onclick="toggleSound()" title="تشغيل أو كتم الصوت" class="btn-3d bg-white hover:bg-violet-50 text-violet-700 font-bold p-2.5 rounded-2xl border-2 border-violet-200 text-xl">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية للتطبيق -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 py-6">
+
+        <!-- ==================== 1. شاشة البداية ==================== -->
+        <section id="screen-start" class="animate-pop bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-violet-300 glow-card text-center">
+            <!-- شارة الوزارة والإدارة والمدرسة -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-gradient-to-r from-violet-700 via-cyan-600 to-emerald-600 text-white px-5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow mb-4">
+                <span>🇸🇦 وزارة التعليم</span>
+                <span>•</span>
+                <span>الإدارة العامة للتعليم بالرياض</span>
+                <span>•</span>
+                <span>الابتدائية ٧٧</span>
+            </div>
+
+            <!-- أيقونة ترحيبية -->
+            <div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-violet-600 via-cyan-500 to-rose-500 p-1 shadow-xl transform -rotate-2 hover:rotate-0 transition">
+                <div class="w-full h-full bg-white rounded-[20px] flex items-center justify-center text-5xl">
+                    👩‍💻
+                </div>
+            </div>
+
+            <h2 class="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-700 via-cyan-600 to-rose-600 mb-2 py-1">
+                اختبري معلوماتك
+            </h2>
+            <p class="text-lg sm:text-xl font-extrabold text-slate-700 mb-1">
+                مادة المهارات الرقمية • الصف السادس الابتدائي (ف١)
+            </p>
+            <p class="text-sm sm:text-base font-extrabold text-violet-700 bg-violet-50 inline-block px-4 py-1 rounded-full border border-violet-200 mb-6">
+                إعداد معلمة المادة: أ. روان المنصور • العام الدراسي ١٤٤٨هـ ✨
+            </p>
+
+            <!-- بطاقات معلومات سريعة -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-lg mx-auto mb-6">
+                <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3">
+                    <div class="text-2xl mb-1">🎯</div>
+                    <div class="font-extrabold text-violet-800 text-sm sm:text-base">26 سؤالاً</div>
+                    <div class="text-xs text-violet-600 font-bold">5 أقسام متنوعة</div>
+                </div>
+                <div class="bg-cyan-50 border-2 border-cyan-200 rounded-2xl p-3">
+                    <div class="text-2xl mb-1">⏱️</div>
+                    <div class="font-extrabold text-cyan-800 text-sm sm:text-base">30 ثانية</div>
+                    <div class="text-xs text-cyan-600 font-bold">لكل سؤال</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                    <div class="text-2xl mb-1">🏅</div>
+                    <div class="font-extrabold text-amber-800 text-sm sm:text-base">شهادة تفوق</div>
+                    <div class="text-xs text-amber-600 font-bold">فورية باسمك</div>
+                </div>
+            </div>
+
+            <!-- نموذج إدخال بيانات الطالبة -->
+            <form id="start-form" onsubmit="startGame(event)" class="max-w-md mx-auto space-y-4 text-right">
+                <div>
+                    <label for="student-name" class="block text-sm font-extrabold text-violet-950 mb-1.5">
+                        🌟 اسم الطالبة المبدعة (ثلاثي):
+                    </label>
+                    <input type="text" id="student-name" required placeholder="اكتبي اسمك الجميل هنا..."
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-violet-300 focus:border-cyan-500 focus:outline-none text-base font-bold bg-violet-50/40 transition">
+                </div>
+
+                <div>
+                    <label for="student-class" class="block text-sm font-extrabold text-violet-950 mb-1.5">
+                        🏫 الفصل الدراسي:
+                    </label>
+                    <select id="student-class" required
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-violet-300 focus:border-cyan-500 focus:outline-none text-base font-bold bg-violet-50/40 transition">
+                        <option value="سادس / أ">سادس / أ</option>
+                        <option value="سادس / ب">سادس / ب</option>
+                        <option value="سادس / ج">سادس / ج</option>
+                        <option value="سادس / د">سادس / د</option>
+                    </select>
+                </div>
+
+                <!-- رسالة تنبيه عند عدم إدخال الاسم -->
+                <div id="name-error" class="hidden bg-rose-100 border-2 border-rose-300 text-rose-700 px-4 py-2 rounded-xl text-sm font-bold text-center">
+                    فضلاً اكتبي اسمك يا بطلة قبل بدء التحدي! 🌸
+                </div>
+
+                <button type="submit" class="btn-3d w-full bg-gradient-to-r from-violet-600 via-cyan-600 to-rose-500 hover:from-violet-700 hover:to-rose-600 text-white font-black text-xl py-4 rounded-2xl shadow-lg flex items-center justify-center gap-3 mt-2">
+                    <span>ابدئي التحدي الآن!</span>
+                    <span class="text-2xl">🚀</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- ==================== 2. شاشة اللعب والأسئلة ==================== -->
+        <section id="screen-quiz" class="hidden">
+            <!-- شريط معلومات الطالبة والدرجة والمؤقت -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 shadow-lg border-2 border-violet-200 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <!-- اسم الطالبة -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">👩‍🎓</span>
+                        <div>
+                            <div id="hud-student-name" class="font-extrabold text-violet-950 text-sm sm:text-base">الطالبة</div>
+                            <div id="hud-student-class" class="text-xs font-bold text-slate-500">سادس / أ</div>
+                        </div>
+                    </div>
+
+                    <!-- رقم السؤال والقسم -->
+                    <div class="text-center">
+                        <span id="hud-section-badge" class="inline-block bg-violet-100 text-violet-800 text-xs font-extrabold px-3 py-1 rounded-full mb-1">
+                            القسم الأول: الصواب والخطأ
+                        </span>
+                        <div class="font-black text-slate-700 text-sm sm:text-base">
+                            السؤال <span id="hud-q-num" class="text-rose-600 text-lg">1</span> من <span id="hud-q-total">26</span>
+                        </div>
+                    </div>
+
+                    <!-- النقاط والمؤقت -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-100 border-2 border-amber-300 px-3 py-1.5 rounded-2xl text-center">
+                            <div class="text-[11px] font-bold text-amber-800">الدرجة</div>
+                            <div id="hud-score" class="font-black text-amber-600 text-lg leading-none">0</div>
+                        </div>
+
+                        <div id="timer-box" class="bg-cyan-100 border-2 border-cyan-300 px-3 py-1.5 rounded-2xl text-center min-w-[68px] transition-colors">
+                            <div class="text-[11px] font-bold text-cyan-800">الوقت</div>
+                            <div class="font-black text-cyan-700 text-lg leading-none flex items-center justify-center gap-1">
+                                <span id="hud-timer">30</span>
+                                <span class="text-xs">ث</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم الزمني -->
+                <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                    <div id="timer-bar" class="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-rose-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <!-- بطاقة السؤال -->
+            <div id="question-card" class="animate-pop bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-violet-200">
+                <!-- رأس السؤال -->
+                <div class="mb-6 text-center">
+                    <p id="question-instruction" class="text-sm font-extrabold text-cyan-700 mb-2">
+                        التعليمات تظهر هنا...
+                    </p>
+                    <h3 id="question-text" class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed">
+                        نص السؤال يظهر هنا...
+                    </h3>
+                    <!-- منطقة العرض المرئي التفاعلي (الجداول والمخططات) -->
+                    <div id="question-visual" class="mt-5 flex justify-center items-center w-full overflow-x-auto py-1"></div>
+                </div>
+
+                <!-- منطقة الخيارات -->
+                <div id="options-container" class="max-w-2xl mx-auto">
+                    <!-- يتم توليد الأزرار ديناميكياً عبر JS -->
+                </div>
+
+                <!-- منطقة التغذية الراجعة وزر التالي -->
+                <div id="feedback-area" class="hidden mt-6 p-4 rounded-2xl border-2 text-center animate-pop">
+                    <div id="feedback-icon" class="text-4xl mb-1">🎉</div>
+                    <h4 id="feedback-title" class="text-xl font-black mb-1">أحسنتِ! إجابة صحيحة</h4>
+                    <p id="feedback-detail" class="text-sm font-bold mb-4">شرح مختصر أو توضيح الإجابة الصحيحة</p>
+                    <button id="next-btn" onclick="nextQuestion()" class="btn-3d bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-extrabold px-8 py-3 rounded-2xl text-lg inline-flex items-center gap-2">
+                        <span>السؤال التالي</span>
+                        <span>⬅️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. شاشة النتيجة والشهادة ==================== -->
+        <section id="screen-result" class="hidden animate-pop space-y-6">
+            <!-- بطاقة ملخص النتيجة -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-300 text-center no-print">
+                <div id="result-emoji" class="text-6xl mb-3">👑</div>
+                <h2 class="text-2xl sm:text-4xl font-black text-violet-950 mb-2">
+                    انتهى التحدي يا <span id="res-name" class="text-rose-600">بطلة</span>!
+                </h2>
+                <p id="res-message" class="text-base sm:text-lg font-bold text-slate-600 mb-6">
+                    أداء رائع ومميز في مادة المهارات الرقمية!
+                </p>
+
+                <!-- إحصائيات الدرجة -->
+                <div class="grid grid-cols-3 gap-3 max-w-xl mx-auto mb-6">
+                    <div class="bg-gradient-to-b from-violet-50 to-violet-100 border-2 border-violet-300 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-violet-700 mb-1">الدرجة النهائية</div>
+                        <div class="text-2xl sm:text-3xl font-black text-violet-950">
+                            <span id="res-score">26</span><span class="text-base text-violet-500">/26</span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-b from-rose-50 to-rose-100 border-2 border-rose-300 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-rose-700 mb-1">النسبة المئوية</div>
+                        <div id="res-percent" class="text-2xl sm:text-3xl font-black text-rose-600">100%</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-cyan-50 to-cyan-100 border-2 border-cyan-300 rounded-2xl p-4">
+                        <div class="text-xs font-extrabold text-cyan-700 mb-1">الزمن المستغرق</div>
+                        <div id="res-time" class="text-xl sm:text-2xl font-black text-cyan-700">02:30</div>
+                    </div>
+                </div>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="printCertificate()" class="btn-3d bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-amber-950 font-black px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2 border-2 border-amber-300">
+                        <span>🖨️</span>
+                        <span>طباعة / حفظ الشهادة</span>
+                    </button>
+
+                    <button onclick="openLeaderboard()" class="btn-3d bg-violet-600 hover:bg-violet-700 text-white font-extrabold px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+                        <span>🏆</span>
+                        <span>عرض لوحة الشرف</span>
+                    </button>
+
+                    <button onclick="resetToHome()" class="btn-3d bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold px-6 py-3.5 rounded-2xl text-base sm:text-lg flex items-center gap-2">
+                        <span>🔄</span>
+                        <span>اختبار طالبة جديدة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- نموذج الشهادة الرسمية القابلة للطباعة -->
+            <div id="certificate-printable" class="certificate-paper rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto">
+                <!-- ترويسة الشهادة -->
+                <div class="flex justify-between items-start border-b-2 border-amber-200 pb-4 mb-6">
+                    <div class="text-right text-xs sm:text-sm font-extrabold text-teal-800 space-y-0.5">
+                        <p>المملكة العربية السعودية</p>
+                        <p>وزارة التعليم</p>
+                        <p>الإدارة العامة للتعليم بالرياض</p>
+                        <p>الابتدائية ٧٧</p>
+                    </div>
+                    <div class="text-4xl sm:text-5xl">🏅</div>
+                    <div class="text-left text-xs sm:text-sm font-extrabold text-violet-900 space-y-0.5">
+                        <p>مادة المهارات الرقمية</p>
+                        <p>الصف السادس الابتدائي</p>
+                        <p>الفصل الدراسي الأول</p>
+                        <p>العام الدراسي ١٤٤٨هـ</p>
+                    </div>
+                </div>
+
+                <h3 class="certificate-title text-3xl sm:text-5xl font-bold text-amber-600 mb-3">
+                    شهادة شكر وتفوق
+                </h3>
+                <p class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+                    يسر أسرة مادة المهارات الرقمية بالابتدائية ٧٧ بالرياض أن تتقدم بأجمل عبارات التهنئة والتقدير للطالبة المتألقة:
+                </p>
+
+                <!-- اسم الطالبة في الشهادة -->
+                <div class="my-4 py-3 px-6 bg-amber-50/80 border-y-2 border-amber-400 inline-block min-w-[260px] sm:min-w-[380px]">
+                    <p id="cert-student-name" class="certificate-title text-2xl sm:text-4xl font-bold text-violet-950">
+                        اسم الطالبة
+                    </p>
+                    <p id="cert-student-class" class="text-sm font-extrabold text-rose-600 mt-1">
+                        الصف: سادس / أ
+                    </p>
+                </div>
+
+                <p class="text-sm sm:text-lg font-bold text-slate-700 leading-relaxed max-w-xl mx-auto my-4">
+                    وذلك لاجتيازها بنجاح وتميز تحدي <span class="text-violet-700 font-black">«اختبري معلوماتك»</span> في مادة المهارات الرقمية، وحصولها على درجة:
+                    <span id="cert-score" class="inline-block bg-violet-100 text-violet-950 font-black px-3 py-0.5 rounded-lg border border-violet-300 mx-1">26 من 26</span>
+                    بتقدير <span id="cert-grade" class="text-amber-600 font-black">ممتاز مرتفع ⭐</span>
+                </p>
+
+                <p class="text-xs sm:text-sm font-bold text-teal-700 mb-8">
+                    تمنياتنا لكِ بدوام التألق والإبداع في قواعد البيانات والبرمجة والتقنية 🚀
+                </p>
+
+                <!-- التوقيع والختم -->
+                <div class="flex items-end justify-between pt-4 border-t-2 border-amber-200 px-2 sm:px-8">
+                    <div class="text-center">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-dashed border-amber-500 flex items-center justify-center text-amber-600 font-black text-xs rotate-[-12deg] mx-auto">
+                            متميزة<br>رقمياً ⭐
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-xs sm:text-sm font-bold text-slate-500 mb-1">معلمة المادة</p>
+                        <p class="text-base sm:text-xl font-black text-violet-950">أ. روان المنصور</p>
+                        <div class="h-1 w-32 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mt-1"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== نافذة لوحة الشرف (Modal) ==================== -->
+    <div id="leaderboard-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="animate-pop bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-400 max-h-[88vh] flex flex-col">
+            <div class="flex items-center justify-between border-b-2 border-amber-100 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-4xl">🏆</span>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-violet-950">لوحة شرف المبدعات - الصف السادس</h3>
+                        <p class="text-xs font-bold text-amber-600">الترتيب من الأعلى درجة إلى الأقل • الابتدائية ٧٧</p>
+                    </div>
+                </div>
+                <button onclick="closeLeaderboard()" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-black text-xl transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- قائمة الطالبات -->
+            <div id="leaderboard-list" class="overflow-y-auto flex-1 space-y-2.5 pr-1">
+                <!-- يتم تعبئتها تلقائياً من localStorage -->
+            </div>
+
+            <!-- أزرار التحكم بلوحة الشرف (المسح متاح للمعلمة فقط عبر الرمز السري) -->
+            <div class="pt-4 mt-4 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <button id="clear-board-btn" onclick="openTeacherAuthModal()" class="text-xs sm:text-sm font-extrabold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                    <span>🔒</span>
+                    <span>مسح لوحة الشرف (للمعلمة فقط)</span>
+                </button>
+                <button onclick="closeLeaderboard()" class="btn-3d bg-violet-600 text-white font-extrabold px-6 py-2.5 rounded-xl text-sm">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة التحقق من رمز المعلمة (Modal) ==================== -->
+    <div id="teacher-auth-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div id="teacher-auth-card" class="animate-pop bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-4 border-violet-400">
+            <!-- رأس النافذة -->
+            <div class="flex items-center justify-between border-b-2 border-violet-100 pb-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-3xl">🔐</span>
+                    <div>
+                        <h4 class="text-lg sm:text-xl font-black text-violet-950">بوابة المعلمة فقط</h4>
+                        <p class="text-xs font-bold text-slate-500">أ. روان المنصور • إدارة لوحة الشرف</p>
+                    </div>
+                </div>
+                <button onclick="closeTeacherAuthModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-black text-lg transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- الخطوة 1: إدخال الرقم السري -->
+            <div id="teacher-pin-step" class="space-y-4">
+                <p class="text-sm font-bold text-slate-700 leading-relaxed">
+                    هذا الإجراء مخصص لمعلمة المادة فقط. فضلاً أدخلي الرقم السري للمتابعة:
+                </p>
+
+                <div>
+                    <label for="teacher-pin-input" class="block text-xs font-extrabold text-violet-950 mb-1.5">
+                        الرقم السري للمعلمة:
+                    </label>
+                    <input type="password" id="teacher-pin-input" inputmode="numeric" placeholder="••••••"
+                        onkeydown="if(event.key==='Enter') verifyTeacherPin()"
+                        class="w-full px-4 py-3 rounded-2xl border-2 border-violet-300 focus:border-cyan-500 focus:outline-none text-center text-xl font-black tracking-widest bg-violet-50/40">
+                </div>
+
+                <!-- رسالة خطأ عند إدخال رمز خاطئ -->
+                <div id="teacher-pin-error" class="hidden bg-rose-100 border-2 border-rose-300 text-rose-700 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-center">
+                    رمز المعلمة غير صحيح! لا يُسمح للطالبات بمسح لوحة الشرف 🚫
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <button onclick="verifyTeacherPin()" class="btn-3d flex-1 bg-gradient-to-r from-violet-600 to-cyan-600 text-white font-extrabold py-3 rounded-2xl text-sm sm:text-base">
+                        دخول المعلمة 🔓
+                    </button>
+                    <button onclick="closeTeacherAuthModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold px-4 py-3 rounded-2xl text-sm">
+                        إلغاء
+                    </button>
+                </div>
+            </div>
+
+            <!-- الخطوة 2: لوحة تحكم المعلمة بعد التحقق الناجح -->
+            <div id="teacher-panel-step" class="hidden space-y-4">
+                <div class="bg-emerald-50 border-2 border-emerald-200 text-emerald-800 px-3 py-2 rounded-xl text-xs font-extrabold text-center">
+                    ✅ تم التحقق بنجاح! أهلاً بكِ أستاذة روان المنصور
+                </div>
+
+                <!-- خيار 1: مسح لوحة الشرف -->
+                <div class="bg-rose-50/80 border-2 border-rose-200 rounded-2xl p-4 space-y-2.5">
+                    <h5 class="font-black text-rose-800 text-sm flex items-center gap-1.5">
+                        <span>🗑️</span>
+                        <span>تصفير ومسح جميع درجات الطالبات:</span>
+                    </h5>
+                    <p class="text-xs font-bold text-rose-600">
+                        سيتم حذف جميع الأسماء والدرجات المسجلة في لوحة الشرف نهائياً.
+                    </p>
+                    <button onclick="executeClearLeaderboard()" class="btn-3d w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 rounded-xl text-sm">
+                        تأكيد مسح لوحة الشرف بالكامل
+                    </button>
+                </div>
+
+                <!-- خيار 2: تغيير الرقم السري -->
+                <div class="bg-violet-50/80 border-2 border-violet-200 rounded-2xl p-4 space-y-2.5">
+                    <h5 class="font-black text-violet-950 text-sm flex items-center gap-1.5">
+                        <span>🔑</span>
+                        <span>تغيير الرقم السري للمعلمة:</span>
+                    </h5>
+                    <div class="flex gap-2">
+                        <input type="password" id="new-teacher-pin" inputmode="numeric" placeholder="الرقم السري الجديد (4 أرقام فأكثر)"
+                            class="flex-1 px-3 py-2 rounded-xl border-2 border-violet-300 focus:border-violet-500 focus:outline-none text-sm font-bold bg-white">
+                        <button onclick="updateTeacherPin()" class="btn-3d bg-violet-600 hover:bg-violet-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                            حفظ
+                        </button>
+                    </div>
+                    <div id="pin-change-msg" class="hidden text-xs font-extrabold text-center py-1 rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="relative z-10 text-center py-4 text-xs font-bold text-slate-600 no-print">
+        تصميم تفاعلي لمادة المهارات الرقمية • الصف السادس الابتدائي (الابتدائية ٧٧ بالرياض) • إشراف المعلمة: أ. روان المنصور 💜
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. نظام المؤثرات الصوتية المدمج باستخدام Web Audio API (بدون روابط خارجية)
+           ========================================================================= */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle-btn');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                initAudio();
+                playClickSound();
+            }
+        }
+
+        function playClickSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(550, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(820, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        }
+
+        function playCorrectSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const startTime = audioCtx.currentTime + idx * 0.09;
+                osc.frequency.setValueAtTime(freq, startTime);
+                gain.gain.setValueAtTime(0.22, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 0.25);
+            });
+        }
+
+        function playWrongSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const notes = [330, 261.63];
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                const startTime = audioCtx.currentTime + idx * 0.14;
+                osc.frequency.setValueAtTime(freq, startTime);
+                gain.gain.setValueAtTime(0.12, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.22);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 0.22);
+            });
+        }
+
+        function playTickSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function playFanfareSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const melody = [
+                { f: 523.25, t: 0, d: 0.15 },
+                { f: 659.25, t: 0.15, d: 0.15 },
+                { f: 783.99, t: 0.30, d: 0.15 },
+                { f: 1046.50, t: 0.45, d: 0.35 },
+                { f: 783.99, t: 0.82, d: 0.15 },
+                { f: 1046.50, t: 0.98, d: 0.50 }
+            ];
+            melody.forEach(n => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                const st = audioCtx.currentTime + n.t;
+                osc.frequency.setValueAtTime(n.f, st);
+                gain.gain.setValueAtTime(0.25, st);
+                gain.gain.exponentialRampToValueAtTime(0.01, st + n.d);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(st);
+                osc.stop(st + n.d);
+            });
+        }
+
+        /* =========================================================================
+           2. رسومات وجداول تفاعلية مطابقة لأسئلة اختبار الصف السادس
+           ========================================================================= */
+        // مخطط مقارنة الجدولين في السؤال الثاني (جدول ١ منظم البيانات مقابل جدول ٢ غير منظم البيانات)
+        const tablesComparisonVisual = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-3xl text-center">
+                <!-- جدول ١ (منظم البيانات) -->
+                <div class="bg-emerald-50/70 border-2 border-emerald-300 rounded-2xl p-3 shadow-sm">
+                    <div class="inline-block bg-emerald-600 text-white text-xs font-black px-3 py-1 rounded-full mb-2">جدول ١</div>
+                    <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-xl overflow-hidden shadow-inner">
+                        <thead>
+                            <tr class="bg-lime-700 text-white font-extrabold">
+                                <th class="p-2 border border-lime-800">الاسم</th>
+                                <th class="p-2 border border-lime-800">العمر</th>
+                                <th class="p-2 border border-lime-800">الهواية</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-bold text-slate-700">
+                            <tr>
+                                <td class="p-2 border border-slate-200">أحمد</td>
+                                <td class="p-2 border border-slate-200">8</td>
+                                <td class="p-2 border border-slate-200">الرسم</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-slate-200">خالد</td>
+                                <td class="p-2 border border-slate-200">10</td>
+                                <td class="p-2 border border-slate-200">القراءة</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-slate-200">فهد</td>
+                                <td class="p-2 border border-slate-200">11</td>
+                                <td class="p-2 border border-slate-200">التصوير</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- جدول ٢ (غير منظم البيانات) -->
+                <div class="bg-rose-50/70 border-2 border-rose-300 rounded-2xl p-3 shadow-sm">
+                    <div class="inline-block bg-rose-600 text-white text-xs font-black px-3 py-1 rounded-full mb-2">جدول ٢</div>
+                    <table class="w-full text-xs sm:text-sm border-collapse bg-white rounded-xl overflow-hidden shadow-inner">
+                        <thead>
+                            <tr class="bg-sky-700 text-white font-extrabold">
+                                <th class="p-2 border border-sky-800">الاسم</th>
+                                <th class="p-2 border border-sky-800">العنوان</th>
+                                <th class="p-2 border border-sky-800">الهاتف</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-bold text-slate-700">
+                            <tr>
+                                <td class="p-2 border border-slate-200">أحمد</td>
+                                <td class="p-2 border border-slate-200" dir="ltr">RBBD**21</td>
+                                <td class="p-2 border border-slate-200" dir="ltr">05********</td>
+                            </tr>
+                            <tr class="bg-rose-50/60">
+                                <td class="p-2 border border-slate-200 text-rose-700 font-black">11</td>
+                                <td class="p-2 border border-slate-200 text-rose-700 font-black">13 صفر 1433</td>
+                                <td class="p-2 border border-slate-200 text-rose-700 font-black">التصوير</td>
+                            </tr>
+                            <tr class="bg-rose-50/60">
+                                <td class="p-2 border border-slate-200 text-rose-700 font-black">فهد</td>
+                                <td class="p-2 border border-slate-200 text-rose-700 font-black">خالد</td>
+                                <td class="p-2 border border-slate-200 text-rose-700 font-black">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+
+        // مخطط مكونات قاعدة البيانات في القسم الثالث (البرتقالي = سجل، الأخضر = حقل، الأزرق = جدول قاعدة البيانات)
+        function createDatabaseStructureVisual(highlightType) {
+            const rowHighlight = highlightType === 'record'
+                ? 'ring-4 ring-orange-500 bg-orange-100/90 font-black text-orange-950'
+                : 'bg-white text-slate-700';
+            const colHighlight = highlightType === 'field'
+                ? 'ring-4 ring-emerald-500 bg-emerald-100/90 font-black text-emerald-950'
+                : '';
+            const tableHighlight = highlightType === 'table'
+                ? 'ring-4 ring-sky-600 border-sky-600 shadow-xl'
+                : 'border-sky-300';
+
+            const badgeText = highlightType === 'record'
+                ? '🟠 المؤشر البرتقالي يحدد صفاً كاملاً لبيانات طالب واحد (أحمد)'
+                : highlightType === 'field'
+                ? '🟢 المؤشر الأخضر يحدد عموداً كاملاً لنوع محدد من البيانات (رقم الهاتف)'
+                : '🔵 المؤشر الأزرق يحيط بكامل جدول (الطلبة) داخل قاعدة البيانات';
+
+            const badgeColor = highlightType === 'record'
+                ? 'bg-orange-100 text-orange-900 border-orange-300'
+                : highlightType === 'field'
+                ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                : 'bg-sky-100 text-sky-900 border-sky-300';
+
+            return `
+                <div class="w-full max-w-2xl bg-slate-50 border-2 ${tableHighlight} rounded-2xl p-4 shadow-sm transition-all">
+                    <div class="text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-xl border ${badgeColor} mb-3 text-center">
+                        ${badgeText}
+                    </div>
+                    <div class="bg-white border-2 border-sky-500 rounded-xl p-2.5 overflow-x-auto">
+                        <div class="text-right text-xs font-black text-sky-900 mb-1.5 px-1">📋 جدول: الطلبة</div>
+                        <table class="w-full text-xs sm:text-sm border-collapse text-center">
+                            <thead>
+                                <tr class="bg-sky-200 text-sky-950 font-black">
+                                    <th class="p-2 border border-sky-400">الاسم</th>
+                                    <th class="p-2 border border-sky-400">العنوان الوطني</th>
+                                    <th class="p-2 border border-sky-400 ${colHighlight}">رقم الهاتف</th>
+                                    <th class="p-2 border border-sky-400">البريد الإلكتروني</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-bold">
+                                <tr class="${rowHighlight}">
+                                    <td class="p-2 border border-slate-300">أحمد</td>
+                                    <td class="p-2 border border-slate-300" dir="ltr">RBBD**21</td>
+                                    <td class="p-2 border border-slate-300 ${colHighlight}" dir="ltr">05** *** ***</td>
+                                    <td class="p-2 border border-slate-300" dir="ltr">ahmed.**@outlook.com</td>
+                                </tr>
+                                <tr class="bg-white text-slate-700">
+                                    <td class="p-2 border border-slate-300">جابر</td>
+                                    <td class="p-2 border border-slate-300" dir="ltr">RBBD**32</td>
+                                    <td class="p-2 border border-slate-300 ${colHighlight}" dir="ltr">05** *** ***</td>
+                                    <td class="p-2 border border-slate-300" dir="ltr">jaber.**@outlook.com</td>
+                                </tr>
+                                <tr class="bg-white text-slate-700">
+                                    <td class="p-2 border border-slate-300">خالد</td>
+                                    <td class="p-2 border border-slate-300" dir="ltr">RBBD**23</td>
+                                    <td class="p-2 border border-slate-300 ${colHighlight}" dir="ltr">05** *** ***</td>
+                                    <td class="p-2 border border-slate-300" dir="ltr">khaled.**@outlook.com</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           3. بنك الأسئلة الكامل للصف السادس الابتدائي (26 سؤالاً في 5 أقسام)
+           ========================================================================= */
+        const quizQuestions = [
+            // --- القسم الأول: الصواب والخطأ (8 أسئلة) ---
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "١- يمكن أن تحتوي قاعدة البيانات على جداول متعددة.",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 0,
+                explanation: "صح! قاعدة البيانات المنظمة يمكن أن تضم أكثر من جدول مترابط (مثل جدول الطلبة وجدول المعلمين)."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٢- لنسخ سجلات أو حذفها في برنامج الإكسل يجب تحديدها أولاً.",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 0,
+                explanation: "صح! لابد من تحديد الصف أو السجل المراد نسخه أو حذفه في الإكسل قبل تنفيذ الأمر."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٣- أنواع البيانات: (أبجدية) و (عددية) و (أبجدية عددية).",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 0,
+                explanation: "صح! هذه هي الأنواع الأساسية للبيانات التي نصنّف بها القيم في الجداول وقواعد البيانات."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٤- في البرمجة يتم كتابة علامة الضرب بالرمز ( - ).",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 1,
+                explanation: "خطأ! علامة الضرب في البرمجة هي النجمة (*) وليس علامة الطرح (-)."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٥- تتكون البيانات العددية من حروف وكلمات لتمثيل اسم دولة مثلاً.",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 1,
+                explanation: "خطأ! اسم الدولة يُعد من البيانات الأبجدية، أما البيانات العددية فتتكوّن من أرقام وقيم حسابية."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٦- بمجرد إنشاء متغير في سكراتش لا يمكنك تغيير قيمته.",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 1,
+                explanation: "خطأ! يُسمى متغيراً لأن قيمته تتغير وتُحدّث أثناء تشغيل البرنامج (مثل زيادة العداد)."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٧- يمكن أن يحتوي الجدول على سجل واحد.",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 0,
+                explanation: "صح! يمكن للجدول أن يحتوي على سجل واحد أو عدة سجلات."
+            },
+            {
+                section: "القسم الأول: الصواب والخطأ",
+                instruction: "ضعي علامة (✔) أمام العبارة الصحيحة وعلامة (✖) أمام العبارة الخاطئة:",
+                text: "٨- كل متغير له اسم فريد وقيمة.",
+                type: "tf",
+                options: ["✔ صح", "✖ خطأ"],
+                correct: 0,
+                explanation: "صح! يتميز كل متغير في البرمجة باسم يميّزه وقيمة مخزّنة بداخله."
+            },
+            // --- القسم الثاني: منظم البيانات وغير منظم البيانات (سؤالان بخيارات ثابتة: جدول ١ ثم جدول ٢) ---
+            {
+                section: "القسم الثاني: تنظيم البيانات",
+                instruction: "تأملي الجدولين التاليين واختاري الجدول الصحيح:",
+                text: "أي الجدولين يُعد جدولاً (منظم البيانات) بحيث تكون كل قيمة في عمودها الصحيح؟",
+                visual: tablesComparisonVisual,
+                type: "mcq",
+                fixedOrder: true,
+                options: ["جدول ١", "جدول ٢"],
+                correctText: "جدول ١",
+                explanation: "ممتاز! جدول ١ منظم البيانات لأن كل عمود يحتوي على بيانات متجانسة (الاسم، العمر، الهواية)، بينما في جدول ٢ اختلطت القيم."
+            },
+            {
+                section: "القسم الثاني: تنظيم البيانات",
+                instruction: "تأملي الجدولين التاليين واختاري الجدول الصحيح:",
+                text: "أي الجدولين يُعد جدولاً (غير منظم البيانات) لوجود بيانات غير متناسقة في الأعمدة؟",
+                visual: tablesComparisonVisual,
+                type: "mcq",
+                fixedOrder: true,
+                options: ["جدول ١", "جدول ٢"],
+                correctText: "جدول ٢",
+                explanation: "أحسنتِ! جدول ٢ غير منظم البيانات لأن خانة الهاتف تحتوي على كلمة (التصوير) وخانة الاسم تحتوي على الرقم (11)."
+            },
+
+            // --- القسم الثالث: ضعي المسمى في الخانة الصحيحة (3 أسئلة) ---
+            {
+                section: "القسم الثالث: مكونات قاعدة البيانات",
+                instruction: "تأملي المخطط التالي واختاري المسمى الصحيح للمؤشر الملون:",
+                text: "ماذا يطلق على الصف المحدد باللون البرتقالي في جدول الطلبة؟",
+                visual: createDatabaseStructureVisual('record'),
+                type: "mcq",
+                options: ["سجل", "حقل", "جدول قاعدة البيانات"],
+                correctText: "سجل",
+                explanation: "رائع! السجل (Record) هو صف كامل يضم جميع البيانات المتعلقة بعنصر واحد مثل بيانات الطالب (أحمد)."
+            },
+            {
+                section: "القسم الثالث: مكونات قاعدة البيانات",
+                instruction: "تأملي المخطط التالي واختاري المسمى الصحيح للمؤشر الملون:",
+                text: "ماذا يطلق على العمود المحدد باللون الأخضر في جدول الطلبة؟",
+                visual: createDatabaseStructureVisual('field'),
+                type: "mcq",
+                options: ["حقل", "سجل", "جدول قاعدة البيانات"],
+                correctText: "حقل",
+                explanation: "ممتاز! الحقل (Field) هو عمود واحد في الجدول يمثل نوعاً محدداً من البيانات لجميع السجلات مثل (رقم الهاتف)."
+            },
+            {
+                section: "القسم الثالث: مكونات قاعدة البيانات",
+                instruction: "تأملي المخطط التالي واختاري المسمى الصحيح للمؤشر الملون:",
+                text: "ماذا يطلق على البنية الكاملة المحددة باللون الأزرق؟",
+                visual: createDatabaseStructureVisual('table'),
+                type: "mcq",
+                options: ["جدول قاعدة البيانات", "حقل", "سجل"],
+                correctText: "جدول قاعدة البيانات",
+                explanation: "أبدعتِ! يُطلق على الكيان الكامل الذي ينظم الحقول والسجلات اسم: جدول قاعدة البيانات."
+            },
+
+            // --- القسم الرابع: اختاري الإجابة الصحيحة (11 سؤالاً بخيارات عشوائية) ---
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "١- لإنشاء جداول قاعدة البيانات نستخدم برنامج:",
+                type: "mcq",
+                options: ["إكسل", "وورد", "بوربوينت"],
+                correctText: "إكسل",
+                explanation: "صحيح! يُستخدم برنامج إكسل لإنشاء الجداول وتنظيم البيانات وفرزها وتصفيتها."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٢- في كل مرة تلمس الدجاجة البيضة يزيد المتغير (العداد) بمقدار:",
+                type: "mcq",
+                options: ["١", "٢", "٣"],
+                correctText: "١",
+                explanation: "ممتاز! يزيد العداد بمقدار (١) في كل مرة تلمس فيها الدجاجة البيضة لحساب النقاط."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٣- هي المعاني التي يدركها الإنسان وسهلة الفهم لأنها مترابطة:",
+                type: "mcq",
+                options: ["المعلومات", "البيانات", "العبارات"],
+                correctText: "المعلومات",
+                explanation: "أحسنتِ! المعلومات هي بيانات تمت معالجتها وتنظيمها لتعطي معنى واضحاً ومفيداً يفهمه الإنسان."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٤- عندما يكون عليك اتخاذ قرار وترغب في تحديد ما يحدث عندما يكون الشرط صحيحاً أو خاطئاً استخدم لبنة:",
+                type: "mcq",
+                options: ["إذا و إلا (if - then - else)", "ارتد إذا كنت عند الحافة", "تحرك ١٠ خطوات"],
+                correctText: "إذا و إلا (if - then - else)",
+                explanation: "رائع! لبنة (إذا وإلا) تنفذ مقطعاً عند تحقق الشرط ومقطعاً آخر إذا كان الشرط غير متحقق."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٥- في لعبة المتاهة قمنا بإدراج ....... كائن:",
+                type: "mcq",
+                options: ["ثلاثة", "واحد", "اثنان"],
+                correctText: "ثلاثة",
+                explanation: "صحيح! في لعبة المتاهة في سكراتش قمنا بإدراج ثلاثة كائنات (الدجاجة، والبيضة، والوعاء)."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٦- الفرز في الإكسل:",
+                type: "mcq",
+                options: ["جميع ما سبق", "فرز تصاعدي", "فرز تنازلي"],
+                correctText: "جميع ما سبق",
+                explanation: "ممتاز! يمكن ترتيب البيانات في الإكسل فرزاً تصاعدياً أو فرزاً تنازلياً."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٧- رمز القسمة في البرمجة:",
+                type: "mcq",
+                options: ["/", "*", "+"],
+                correctText: "/",
+                explanation: "أحسنتِ! يُستخدم رمز الشرطة المائلة (/) للدلالة على عملية القسمة في البرمجة."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٨- عند تطبيق التصفية في برنامج إكسل فإن بقية السجلات:",
+                type: "mcq",
+                options: ["تبقى ولكن لن يتم عرضها", "تحذف", "تتكرر"],
+                correctText: "تبقى ولكن لن يتم عرضها",
+                explanation: "رائع! التصفية تخفي مؤقتاً السجلات غير المطابقة للمعيار دون حذفها من الجدول."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "٩- البيانات هي .............:",
+                type: "mcq",
+                options: ["مدخلات للحاسب", "مخرجات من الحاسب", "معلومات جاهزة"],
+                correctText: "مدخلات للحاسب",
+                explanation: "صحيح! البيانات تمثل المادة الخام أو المدخلات التي تُدخل إلى الحاسب لمعالجتها."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "١٠- لكي نحرك الدجاجة في المتاهة حتى تصل إلى الوعاء استخدم لبنة:",
+                type: "mcq",
+                options: ["كرر حتى (repeat until)", "كرر ١٠ مرات", "شغّل الصوت"],
+                correctText: "كرر حتى (repeat until)",
+                explanation: "ممتاز! لبنة (كرر حتى) تستمر في تكرار الحركة حتى يتحقق شرط الوصول إلى الوعاء."
+            },
+            {
+                section: "القسم الرابع: الاختيار من متعدد",
+                instruction: "اختاري الإجابة الصحيحة مما يلي:",
+                text: "١١- الفرز التصاعدي في إكسل يكون:",
+                type: "mcq",
+                options: ["من الأصغر إلى الأكبر (أو من الألف إلى الياء)", "من الأحدث إلى الأقدم", "من اليمين إلى اليسار"],
+                correctText: "من الأصغر إلى الأكبر (أو من الألف إلى الياء)",
+                explanation: "أبدعتِ! الفرز التصاعدي يرتب الأرقام من الأصغر للأكبر والحروف أبجدياً من الألف إلى الياء."
+            },
+
+            // --- القسم الخامس: صنفي البيانات على حسب نوعها (4 أسئلة) ---
+            {
+                section: "القسم الخامس: تصنيف أنواع البيانات",
+                instruction: "صنّفي القيمة التالية حسب نوع البيانات المناسب:",
+                text: "ما نوع البيانات للقيمة:  30.25",
+                type: "mcq",
+                options: ["البيانات العددية", "البيانات الأبجدية", "البيانات الأبجدية العددية"],
+                correctText: "البيانات العددية",
+                explanation: "أحسنتِ! القيمة (30.25) رقم عشري لذلك تُصنّف ضمن البيانات العددية."
+            },
+            {
+                section: "القسم الخامس: تصنيف أنواع البيانات",
+                instruction: "صنّفي القيمة التالية حسب نوع البيانات المناسب:",
+                text: "ما نوع البيانات للقيمة:  الرياض",
+                type: "mcq",
+                options: ["البيانات الأبجدية", "البيانات العددية", "البيانات الأبجدية العددية"],
+                correctText: "البيانات الأبجدية",
+                explanation: "ممتاز! كلمة (الرياض) تتكوّن من حروف هجائية فقط لذلك تُصنّف ضمن البيانات الأبجدية."
+            },
+            {
+                section: "القسم الخامس: تصنيف أنواع البيانات",
+                instruction: "صنّفي القيمة التالية حسب نوع البيانات المناسب:",
+                text: "ما نوع البيانات للقيمة:  إيرباص - A380",
+                type: "mcq",
+                options: ["البيانات الأبجدية العددية", "البيانات العددية", "البيانات الأبجدية"],
+                correctText: "البيانات الأبجدية العددية",
+                explanation: "رائع! تجمع القيمة (إيرباص - A380) بين الحروف والأرقام والرموز، لذا فهي بيانات أبجدية عددية."
+            },
+            {
+                section: "القسم الخامس: تصنيف أنواع البيانات",
+                instruction: "صنّفي القيمة التالية حسب نوع البيانات المناسب:",
+                text: "ما نوع البيانات للقيمة:  الفصول الأربعة",
+                type: "mcq",
+                options: ["البيانات الأبجدية", "البيانات العددية", "البيانات الأبجدية العددية"],
+                correctText: "البيانات الأبجدية",
+                explanation: "أبدعتِ! عبارة (الفصول الأربعة) مكوّنة من حروف وكلمات عربية لذلك هي بيانات أبجدية."
+            }
+        ];
+
+        /* =========================================================================
+           4. حالة اللعبة والمتغيرات الأساسية
+           ========================================================================= */
+        const QUESTION_TIME_LIMIT = 30; // 30 ثانية لكل سؤال
+        const LEADERBOARD_KEY = "rawan_digital_skills_g6_leaderboard_v1";
+        const TEACHER_PIN_KEY = "rawan_digital_skills_teacher_pin_v1";
+        const DEFAULT_TEACHER_PIN = "771448";
+
+        let currentStudent = {
+            name: "",
+            gradeClass: ""
+        };
+        let currentIndex = 0;
+        let score = 0;
+        let timeLeft = QUESTION_TIME_LIMIT;
+        let timerInterval = null;
+        let quizStartTime = null;
+        let isAnswered = false;
+        let currentShuffledMCQ = [];
+
+        /* =========================================================================
+           5. دالة خلط الخيارات عشوائياً لكل سؤال
+           ========================================================================= */
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        /* =========================================================================
+           6. إدارة الشاشات وبدء الاختبار
+           ========================================================================= */
+        function showScreen(screenId) {
+            ['screen-start', 'screen-quiz', 'screen-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function startGame(event) {
+            event.preventDefault();
+            initAudio();
+
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+            const errorBox = document.getElementById('name-error');
+
+            if (nameInput.length < 2) {
+                errorBox.classList.remove('hidden');
+                playWrongSound();
+                return;
+            }
+            errorBox.classList.add('hidden');
+            playClickSound();
+
+            currentStudent = {
+                name: nameInput,
+                gradeClass: classInput
+            };
+
+            currentIndex = 0;
+            score = 0;
+            quizStartTime = Date.now();
+
+            document.getElementById('hud-student-name').textContent = currentStudent.name;
+            document.getElementById('hud-student-class').textContent = currentStudent.gradeClass;
+            document.getElementById('hud-q-total').textContent = quizQuestions.length;
+            document.getElementById('hud-score').textContent = "0";
+
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        /* =========================================================================
+           7. عرض السؤال والمؤقت الزمني
+           ========================================================================= */
+        function renderQuestion() {
+            isAnswered = false;
+            clearInterval(timerInterval);
+
+            const q = quizQuestions[currentIndex];
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-pop', 'animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-pop');
+
+            document.getElementById('hud-section-badge').textContent = q.section;
+            document.getElementById('hud-q-num').textContent = currentIndex + 1;
+            document.getElementById('question-instruction').textContent = q.instruction;
+            document.getElementById('question-text').textContent = q.text;
+
+            const visualDiv = document.getElementById('question-visual');
+            visualDiv.innerHTML = q.visual ? q.visual : '';
+
+            document.getElementById('feedback-area').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            if (q.type === 'tf') {
+                optionsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto";
+                q.options.forEach((opt, idx) => {
+                    const isTrueBtn = idx === 0;
+                    const baseStyle = isTrueBtn
+                        ? "bg-emerald-50 hover:bg-emerald-100 border-emerald-300 text-emerald-950"
+                        : "bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-950";
+
+                    const btn = document.createElement('button');
+                    btn.className = `option-btn btn-3d ${baseStyle} border-3 rounded-2xl p-5 font-black text-xl sm:text-2xl flex items-center justify-center gap-3`;
+                    btn.innerHTML = opt;
+                    btn.onclick = () => selectTFAnswer(idx);
+                    optionsContainer.appendChild(btn);
+                });
+            } else {
+                // تثبيت ترتيب الخيارات للأسئلة المحددة بـ fixedOrder: true (مثل جدول ١ ثم جدول ٢)
+                currentShuffledMCQ = q.fixedOrder ? [...q.options] : shuffleArray(q.options);
+                optionsContainer.className = "grid grid-cols-1 gap-3.5 max-w-2xl mx-auto";
+                const letters = ['أ', 'ب', 'ج', 'د'];
+                currentShuffledMCQ.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "option-btn btn-3d bg-slate-50 hover:bg-violet-50 border-2 border-violet-200 text-slate-800 rounded-2xl p-4 font-extrabold text-base sm:text-lg text-right flex items-center justify-between gap-3";
+                    btn.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-violet-100 text-violet-900 font-black flex items-center justify-center text-sm">${letters[idx]}</span>
+                            <span>${optText}</span>
+                        </div>
+                        <span class="w-7 h-7 rounded-full border-2 border-violet-300 flex items-center justify-center text-xs text-violet-600 font-black">?</span>
+                    `;
+                    btn.onclick = () => selectMCQAnswer(idx);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            startQuestionTimer();
+        }
+
+        function startQuestionTimer() {
+            timeLeft = QUESTION_TIME_LIMIT;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    playTickSound();
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('hud-timer');
+            const timerBar = document.getElementById('timer-bar');
+            const timerBox = document.getElementById('timer-box');
+
+            timerText.textContent = timeLeft;
+            const percent = (timeLeft / QUESTION_TIME_LIMIT) * 100;
+            timerBar.style.width = `${percent}%`;
+
+            if (timeLeft <= 7) {
+                timerBox.className = "bg-rose-100 border-2 border-rose-400 px-3 py-1.5 rounded-2xl text-center min-w-[68px] animate-pulse";
+                timerText.className = "font-black text-rose-600 text-lg leading-none flex items-center justify-center gap-1";
+                timerBar.className = "h-full bg-rose-500 rounded-full transition-all duration-300";
+            } else {
+                timerBox.className = "bg-cyan-100 border-2 border-cyan-300 px-3 py-1.5 rounded-2xl text-center min-w-[68px]";
+                timerText.className = "font-black text-cyan-700 text-lg leading-none flex items-center justify-center gap-1";
+                timerBar.className = "h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-rose-500 rounded-full transition-all duration-300";
+            }
+        }
+
+        /* =========================================================================
+           8. التحقق من الإجابات وإظهار التغذية الراجعة
+           ========================================================================= */
+        function selectTFAnswer(selectedIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = quizQuestions[currentIndex];
+            const isCorrect = selectedIdx === q.correct;
+            const buttons = document.querySelectorAll('.option-btn');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = "option-btn bg-emerald-500 border-4 border-emerald-700 text-white rounded-2xl p-5 font-black text-xl sm:text-2xl shadow-lg transform scale-[1.02] transition flex items-center justify-center gap-2";
+                    btn.innerHTML += ' <span>✅</span>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = "option-btn bg-rose-500 border-4 border-rose-700 text-white rounded-2xl p-5 font-black text-xl sm:text-2xl opacity-95 flex items-center justify-center gap-2";
+                    btn.innerHTML += ' <span>❌</span>';
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('hud-score').textContent = score;
+                playCorrectSound();
+                showFeedback(true, "أحسنتِ يا بطلة! إجابة صحيحة 🌟", q.explanation);
+            } else {
+                playWrongSound();
+                document.getElementById('question-card').classList.add('animate-shake');
+                showFeedback(false, `حاولي التركيز! الإجابة الصحيحة هي: (${q.options[q.correct]})`, q.explanation);
+            }
+        }
+
+        function selectMCQAnswer(selectedIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = quizQuestions[currentIndex];
+            const selectedText = currentShuffledMCQ[selectedIdx];
+            const isCorrect = selectedText === q.correctText;
+            const buttons = document.querySelectorAll('.option-btn');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                const btnText = currentShuffledMCQ[idx];
+                if (btnText === q.correctText) {
+                    btn.className = "option-btn bg-emerald-500 border-4 border-emerald-700 text-white rounded-2xl p-4 sm:p-5 font-black text-base sm:text-xl shadow-lg transform scale-[1.02] transition flex items-center justify-between gap-2";
+                    btn.innerHTML = `<span>${btnText}</span> <span>✅</span>`;
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = "option-btn bg-rose-500 border-4 border-rose-700 text-white rounded-2xl p-4 sm:p-5 font-black text-base sm:text-xl opacity-95 flex items-center justify-between gap-2";
+                    btn.innerHTML = `<span>${btnText}</span> <span>❌</span>`;
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('hud-score').textContent = score;
+                playCorrectSound();
+                showFeedback(true, "أحسنتِ يا مبدعة! إجابة صحيحة 🌟", q.explanation);
+            } else {
+                playWrongSound();
+                document.getElementById('question-card').classList.add('animate-shake');
+                showFeedback(false, `حاولي التركيز! الإجابة الصحيحة هي: (${q.correctText})`, q.explanation);
+            }
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            playWrongSound();
+
+            const q = quizQuestions[currentIndex];
+            if (q.type === 'tf') {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        btn.className = "option-btn bg-emerald-500 border-4 border-emerald-700 text-white rounded-2xl p-5 font-black text-xl sm:text-2xl shadow-lg flex items-center justify-center gap-2";
+                        btn.innerHTML += ' <span>✅</span>';
+                    } else {
+                        btn.classList.add('opacity-45');
+                    }
+                });
+                showFeedback(false, `⏰ انتهى وقت السؤال! الإجابة الصحيحة هي: (${q.options[q.correct]})`, q.explanation);
+            } else {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach((btn, idx) => {
+                    btn.disabled = true;
+                    const btnText = currentShuffledMCQ[idx];
+                    if (btnText === q.correctText) {
+                        btn.className = "option-btn bg-emerald-500 border-4 border-emerald-700 text-white rounded-2xl p-4 sm:p-5 font-black text-base sm:text-xl shadow-lg flex items-center justify-between gap-2";
+                        btn.innerHTML = `<span>${btnText}</span> <span>✅</span>`;
+                    } else {
+                        btn.classList.add('opacity-45');
+                    }
+                });
+                showFeedback(false, `⏰ انتهى وقت السؤال! الإجابة الصحيحة هي: (${q.correctText})`, q.explanation);
+            }
+        }
+
+        function showFeedback(isSuccess, title, detail) {
+            const area = document.getElementById('feedback-area');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const detailEl = document.getElementById('feedback-detail');
+            const nextBtn = document.getElementById('next-btn');
+
+            area.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+
+            if (isSuccess) {
+                area.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                icon.textContent = "🎉";
+            } else {
+                area.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+                icon.textContent = "💡";
+            }
+
+            titleEl.textContent = title;
+            detailEl.textContent = detail;
+
+            if (currentIndex === quizQuestions.length - 1) {
+                nextBtn.innerHTML = '<span>عرض النتيجة والشهادة</span> <span>🏆</span>';
+            } else {
+                nextBtn.innerHTML = '<span>السؤال التالي</span> <span>⬅️</span>';
+            }
+        }
+
+        function nextQuestion() {
+            playClickSound();
+            currentIndex++;
+            if (currentIndex < quizQuestions.length) {
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        /* =========================================================================
+           9. إنهاء الاختبار، حفظ لوحة الشرف، وإصدار الشهادة
+           ========================================================================= */
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            playFanfareSound();
+            launchConfetti();
+
+            const total = quizQuestions.length;
+            const percentage = Math.round((score / total) * 100);
+            const elapsedSeconds = Math.max(1, Math.round((Date.now() - quizStartTime) / 1000));
+            const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+            const secs = String(elapsedSeconds % 60).padStart(2, '0');
+            const formattedTime = `${mins}:${secs}`;
+
+            saveToLeaderboard({
+                name: currentStudent.name,
+                gradeClass: currentStudent.gradeClass,
+                score: score,
+                total: total,
+                percentage: percentage,
+                timeSeconds: elapsedSeconds,
+                formattedTime: formattedTime,
+                date: new Date().toLocaleDateString('ar-SA')
+            });
+
+            document.getElementById('res-name').textContent = currentStudent.name;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-percent').textContent = `${percentage}%`;
+            document.getElementById('res-time').textContent = formattedTime;
+
+            let emoji = "👑";
+            let msg = "ما شاء الله! أداء متميز ونتيجة مشرفة في المهارات الرقمية!";
+            let gradeLabel = "ممتاز مرتفع ⭐";
+
+            if (percentage >= 90) {
+                emoji = "👑";
+                msg = "مبدعة وعبقرية رقمية! تفوق باهر في قواعد البيانات والبرمجة!";
+                gradeLabel = "ممتاز مرتفع ⭐";
+            } else if (percentage >= 80) {
+                emoji = "🌟";
+                msg = "رائعة جداً! مستوى متميز ومهارات رقمية متقنة!";
+                gradeLabel = "ممتاز 🌟";
+            } else if (percentage >= 70) {
+                emoji = "👏";
+                msg = "أحسنتِ يا بطلة! نتيجة طيبة وبإمكانك بلوغ القمة دائماً!";
+                gradeLabel = "جيد جداً 👏";
+            } else {
+                emoji = "🌸";
+                msg = "محاولة جميلة يا زهرتنا! راجعي الأسئلة وحاولي مرة أخرى لتحققي الدرجة الكاملة!";
+                gradeLabel = "جيد 🌸";
+            }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('res-message').textContent = msg;
+
+            document.getElementById('cert-student-name').textContent = currentStudent.name;
+            document.getElementById('cert-student-class').textContent = `الصف: ${currentStudent.gradeClass}`;
+            document.getElementById('cert-score').textContent = `${score} من ${total} (${percentage}%)`;
+            document.getElementById('cert-grade').textContent = gradeLabel;
+
+            showScreen('screen-result');
+        }
+
+        function printCertificate() {
+            playClickSound();
+            window.print();
+        }
+
+        function resetToHome() {
+            playClickSound();
+            document.getElementById('student-name').value = '';
+            showScreen('screen-start');
+        }
+
+        /* =========================================================================
+           10. نظام لوحة الشرف (ترتيب تنازلي من الأعلى للأقل + حماية المعلمة)
+           ========================================================================= */
+        function getLeaderboard() {
+            try {
+                const raw = localStorage.getItem(LEADERBOARD_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveToLeaderboard(entry) {
+            const list = getLeaderboard();
+            list.push(entry);
+            list.sort((a, b) => {
+                if (b.score !== a.score) return b.score - a.score;
+                return a.timeSeconds - b.timeSeconds;
+            });
+            try {
+                localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list));
+            } catch (e) {
+                console.error("Storage error:", e);
+            }
+        }
+
+        function openLeaderboard() {
+            playClickSound();
+            renderLeaderboardList();
+            document.getElementById('leaderboard-modal').classList.remove('hidden');
+        }
+
+        function closeLeaderboard() {
+            playClickSound();
+            document.getElementById('leaderboard-modal').classList.add('hidden');
+        }
+
+        function renderLeaderboardList() {
+            const list = getLeaderboard();
+            const container = document.getElementById('leaderboard-list');
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-violet-50/60 rounded-2xl border-2 border-dashed border-violet-200">
+                        <div class="text-5xl mb-2">🌟</div>
+                        <p class="font-extrabold text-violet-950 text-lg">لوحة الشرف بانتظار أول مبدعة!</p>
+                        <p class="text-sm text-slate-500 mt-1">ابدئي الاختبار الآن لتسجلي اسمك في المركز الأول.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                let rankBadge = `<span class="w-9 h-9 rounded-full bg-violet-100 text-violet-900 font-black flex items-center justify-center text-sm">${index + 1}</span>`;
+                let rowStyle = "bg-slate-50 border-slate-200";
+
+                if (index === 0) {
+                    rankBadge = `<span class="text-3xl" title="المركز الأول">🥇</span>`;
+                    rowStyle = "bg-gradient-to-r from-amber-50 to-yellow-100 border-amber-400 shadow-sm";
+                } else if (index === 1) {
+                    rankBadge = `<span class="text-3xl" title="المركز الثاني">🥈</span>`;
+                    rowStyle = "bg-gradient-to-r from-slate-50 to-slate-100 border-slate-300";
+                } else if (index === 2) {
+                    rankBadge = `<span class="text-3xl" title="المركز الثالث">🥉</span>`;
+                    rowStyle = "bg-gradient-to-r from-orange-50 to-amber-50 border-orange-300";
+                }
+
+                const row = document.createElement('div');
+                row.className = `flex items-center justify-between p-3.5 rounded-2xl border-2 ${rowStyle}`;
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 flex justify-center">${rankBadge}</div>
+                        <div>
+                            <div class="font-black text-slate-800 text-sm sm:text-base">${escapeHTML(item.name)}</div>
+                            <div class="text-xs font-bold text-slate-500">${escapeHTML(item.gradeClass)} • ⏱️ ${item.formattedTime}</div>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-black text-violet-800 text-base sm:text-lg">${item.score} / ${item.total}</div>
+                        <div class="text-xs font-extrabold text-rose-600">${item.percentage}%</div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function getTeacherPin() {
+            try {
+                return localStorage.getItem(TEACHER_PIN_KEY) || DEFAULT_TEACHER_PIN;
+            } catch (e) {
+                return DEFAULT_TEACHER_PIN;
+            }
+        }
+
+        function openTeacherAuthModal() {
+            playClickSound();
+            document.getElementById('teacher-pin-step').classList.remove('hidden');
+            document.getElementById('teacher-panel-step').classList.add('hidden');
+            document.getElementById('teacher-pin-error').classList.add('hidden');
+            document.getElementById('pin-change-msg').classList.add('hidden');
+            const pinInput = document.getElementById('teacher-pin-input');
+            pinInput.value = '';
+            document.getElementById('new-teacher-pin').value = '';
+            document.getElementById('teacher-auth-modal').classList.remove('hidden');
+            setTimeout(() => pinInput.focus(), 100);
+        }
+
+        function closeTeacherAuthModal() {
+            playClickSound();
+            document.getElementById('teacher-auth-modal').classList.add('hidden');
+        }
+
+        function verifyTeacherPin() {
+            const enteredPin = document.getElementById('teacher-pin-input').value.trim();
+            const errorEl = document.getElementById('teacher-pin-error');
+            const authCard = document.getElementById('teacher-auth-card');
+
+            if (enteredPin === getTeacherPin()) {
+                playCorrectSound();
+                errorEl.classList.add('hidden');
+                document.getElementById('teacher-pin-step').classList.add('hidden');
+                document.getElementById('teacher-panel-step').classList.remove('hidden');
+            } else {
+                playWrongSound();
+                errorEl.classList.remove('hidden');
+                authCard.classList.remove('animate-shake');
+                void authCard.offsetWidth;
+                authCard.classList.add('animate-shake');
+                document.getElementById('teacher-pin-input').value = '';
+                document.getElementById('teacher-pin-input').focus();
+            }
+        }
+
+        function executeClearLeaderboard() {
+            try {
+                localStorage.removeItem(LEADERBOARD_KEY);
+            } catch (e) {
+                console.error("Storage clear error:", e);
+            }
+            playCorrectSound();
+            renderLeaderboardList();
+            closeTeacherAuthModal();
+        }
+
+        function updateTeacherPin() {
+            const newPin = document.getElementById('new-teacher-pin').value.trim();
+            const msgEl = document.getElementById('pin-change-msg');
+            msgEl.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
+
+            if (newPin.length < 4) {
+                playWrongSound();
+                msgEl.classList.add('bg-rose-100', 'text-rose-700');
+                msgEl.textContent = "⚠️ يجب أن يتكون الرقم السري من 4 أرقام أو رموز على الأقل.";
+                return;
+            }
+
+            try {
+                localStorage.setItem(TEACHER_PIN_KEY, newPin);
+            } catch (e) {
+                console.error("PIN save error:", e);
+            }
+            playCorrectSound();
+            msgEl.classList.add('bg-emerald-100', 'text-emerald-700');
+            msgEl.textContent = "✅ تم تحديث الرقم السري للمعلمة بنجاح!";
+            document.getElementById('new-teacher-pin').value = '';
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        /* =========================================================================
+           11. تأثير القصاصات الاحتفالية (Confetti)
+           ========================================================================= */
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#7c3aed', '#06b6d4', '#f43f5e', '#f59e0b', '#10b981'];
+            const pieces = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height - canvas.height,
+                size: Math.random() * 9 + 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speedY: Math.random() * 3 + 2,
+                speedX: Math.random() * 2 - 1,
+                rotation: Math.random() * 360,
+                rotSpeed: Math.random() * 6 - 3
+            }));
+
+            let frame = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotSpeed;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    ctx.restore();
+                });
+                frame++;
+                if (frame < 240) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animateConfetti();
+        }
+    </script>
+</body>
+</html>
