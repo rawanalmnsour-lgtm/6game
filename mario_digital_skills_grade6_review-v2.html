@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مغامرة ماريو الرقمية - مراجعة المهارات الرقمية (سادس ابتدائي - ف1)</title>
+<style>
+  :root {
+    --bg-dark: #141829;
+    --panel-bg: rgba(20, 24, 45, 0.92);
+    --gold: #ffd43b;
+    --gold-dark: #e09f00;
+    --green: #2ecc71;
+    --green-dark: #1e8449;
+    --red: #ff4d4d;
+    --red-dark: #b31212;
+    --blue: #3498db;
+    --text: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+    background: radial-gradient(circle at top, #1f2952 0%, #0d1020 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 1040px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .top-bar {
+    background: var(--panel-bg);
+    border: 2px solid rgba(255, 212, 59, 0.45);
+    border-radius: 16px;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-sub {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+  }
+
+  .hud-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-pill.gold {
+    border-color: rgba(255, 212, 59, 0.5);
+    color: var(--gold);
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  button.btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #ffd43b, #f59f00);
+    color: #1a1a1a;
+    box-shadow: 0 4px 0 #b36b00;
+  }
+
+  .btn-secondary {
+    background: linear-gradient(180deg, #4dabf7, #1c7ed6);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #12538f;
+  }
+
+  .btn-success {
+    background: linear-gradient(180deg, #40c057, #2f9e44);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #1b5e20;
+  }
+
+  .btn-danger {
+    background: linear-gradient(180deg, #ff6b6b, #e03131);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #8f1818;
+  }
+
+  .stage-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 360px;
+    max-height: 620px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(255, 212, 59, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    background: #5c94fc;
+  }
+
+  canvas#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 14, 28, 0.82);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+
+  .overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 650px;
+    max-height: 92%;
+    overflow-y: auto;
+    background: linear-gradient(165deg, #1d2542 0%, #13182b 100%);
+    border: 2px solid rgba(255, 212, 59, 0.6);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    text-align: center;
+  }
+
+  .card h1, .card h2 {
+    margin: 0 0 8px 0;
+    color: var(--gold);
+  }
+
+  .card p {
+    margin: 6px 0 14px 0;
+    color: #e2e8f0;
+    line-height: 1.6;
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 212, 59, 0.35);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.84rem;
+    color: #f8fafc;
+  }
+
+  .worlds-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0 18px 0;
+    text-align: right;
+  }
+
+  .world-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 10px;
+    font-size: 0.84rem;
+  }
+
+  .world-box strong {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .question-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    color: #93c5fd;
+  }
+
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 212, 59, 0.35);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    line-height: 1.65;
+  }
+
+  .math-expr {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(255, 212, 59, 0.45);
+    color: #ffd43b;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: 700;
+    margin: 0 3px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    text-align: right;
+  }
+
+  .option-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(255, 212, 59, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .option-btn.correct {
+    background: rgba(46, 204, 113, 0.28) !important;
+    border-color: #2ecc71 !important;
+    color: #d4f8e2 !important;
+    animation: pulseCorrect 0.45s ease;
+  }
+
+  .option-btn.wrong {
+    background: rgba(255, 77, 77, 0.28) !important;
+    border-color: #ff4d4d !important;
+    color: #ffd6d6 !important;
+    animation: shakeWrong 0.35s ease;
+  }
+
+  @keyframes pulseCorrect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .feedback-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    min-height: 22px;
+  }
+
+  .feedback-box.ok {
+    background: rgba(46, 204, 113, 0.2);
+    border: 1px solid #2ecc71;
+    color: #a7f3d0;
+  }
+
+  .feedback-box.err {
+    background: rgba(255, 77, 77, 0.2);
+    border: 1px solid #ff4d4d;
+    color: #fecaca;
+  }
+
+  .stages-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .stage-result-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 12px 8px;
+  }
+
+  .check-anim {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(46, 204, 113, 0.22);
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin: 6px auto;
+    animation: popCheck 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes popCheck {
+    0% { transform: scale(0) rotate(-35deg); opacity: 0; }
+    70% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .touch-pad {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--panel-bg);
+    border: 1px solid rgba(255, 212, 59, 0.35);
+    border-radius: 16px;
+    padding: 8px 14px;
+  }
+
+  .mobile-hint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+
+  @media (max-width: 720px) {
+    .worlds-preview, .stages-summary, .options-grid {
+      grid-template-columns: 1fr;
+    }
+    .stage-wrapper {
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+    }
+    .card {
+      padding: 16px;
+    }
+    .brand-title {
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand-info">
+      <div class="brand-title">🍄 مغامرة ماريو الرقمية — مراجعة المهارات الرقمية</div>
+      <div class="brand-sub">الصف السادس الابتدائي (الفصل الدراسي الأول • 1448هـ) • إشراف المعلمة: روان المنصور</div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="stat-pill gold" id="hudStage">المرحلة: 1 / 3</div>
+      <div class="stat-pill gold" id="hudCoins">🪙 العملات: 0</div>
+      <div class="stat-pill" id="hudScore">⭐ النقاط: 0</div>
+    </div>
+
+    <div class="controls-group">
+      <button class="btn btn-primary" id="btnStartTop">▶️ بدء اللعبة</button>
+      <button class="btn btn-secondary" id="btnPause" disabled>⏸️ إيقاف مؤقت</button>
+      <button class="btn btn-secondary" id="btnSound">🔊 الصوت</button>
+      <button class="btn btn-danger" id="btnRestart">🔄 إعادة اللعب</button>
+    </div>
+  </header>
+
+  <main class="stage-wrapper" id="stageWrapper">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+    <!-- شاشة البداية -->
+    <div class="overlay" id="startOverlay">
+      <div class="card">
+        <h1>🍄 مغامرة ماريو الرقمية</h1>
+        <p>مراجعة شاملة لمادة <strong>المهارات الرقمية</strong> — الصف <strong>السادس الابتدائي</strong> (الفصل الدراسي الأول • 1448هـ)</p>
+        <div class="meta-badges">
+          <span class="badge">📚 المادة: مهارات رقمية</span>
+          <span class="badge">🎓 الصف: سادس ابتدائي</span>
+          <span class="badge">🗺️ عدد المراحل: 3 مراحل</span>
+          <span class="badge">👩‍🏫 المعلمة: روان المنصور</span>
+        </div>
+
+        <div class="worlds-preview">
+          <div class="world-box">
+            <strong>١. المروج الرقمية</strong>
+            مقدمة إلى النمذجة ثلاثية الأبعاد وتينكركاد، ومعالجة الأشكال ثلاثية الأبعاد.
+          </div>
+          <div class="world-box">
+            <strong>٢. كهف الأشباح والبيانات</strong>
+            تنفيذ العمليات الحسابية في إكسل، المخططات البيانية، الفرز والتصفية، وقواعد البيانات.
+          </div>
+          <div class="world-box">
+            <strong>٣. قلعة التنين والحمم</strong>
+            التكرار والعمليات، اتخاذ القرارات، الإحداثيات، القرارات المركبة، والألعاب في سكراتش.
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; color: #fde68a;">
+          تتحرك شخصية ماريو وتقفز لتجاوز العقبات والأشباح والحمم، وعند الوصول إلى <strong>صندوق السؤال (؟)</strong> يظهر سؤال تعليمي يجب الإجابة عنه بشكل صحيح للانتقال إلى المرحلة التالية!
+        </p>
+        <button class="btn btn-success" id="btnStartModal" style="font-size: 1.05rem; padding: 11px 26px;">
+          🚀 ابدأ المغامرة الآن
+        </button>
+      </div>
+    </div>
+
+    <!-- نافذة السؤال التعليمي -->
+    <div class="overlay hidden" id="questionOverlay">
+      <div class="card">
+        <div class="question-header">
+          <span id="qStageLabel">المرحلة 1 من 3</span>
+          <span id="qProgressLabel">صندوق السؤال</span>
+        </div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+        <div class="feedback-box" id="feedbackBox">اختر الإجابة الصحيحة لمواصلة الرحلة!</div>
+      </div>
+    </div>
+
+    <!-- نافذة الإيقاف المؤقت -->
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="card">
+        <h2>⏸️ اللعبة متوقفة مؤقتًا</h2>
+        <p>خذ نفسًا واستعد لمواصلة المراجعة الرقمية مع ماريو.</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-success" id="btnResume">▶️ استئناف اللعب</button>
+          <button class="btn btn-danger" id="btnRestartPause">🔄 إعادة من البداية</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- شاشة الإنجاز النهائية -->
+    <div class="overlay hidden" id="victoryOverlay">
+      <div class="card">
+        <h2>🏆 مبروك! أتممت المغامرة الرقمية بنجاح</h2>
+        <p>أحسنت يا بطل! لقد اجتزت جميع المراحل وحررت القلعة بإجاباتك الذكية.</p>
+
+        <div class="stages-summary">
+          <div class="stage-result-card">
+            <div>المرحلة ١: المروج</div>
+            <div class="check-anim">✓</div>
+            <div style="font-size:0.82rem; color:#a7f3d0;">مكتملة</div>
+          </div>
+          <div class="stage-result-card">
+            <div>المرحلة ٢: الأشباح</div>
+            <div class="check-anim" style="animation-delay:0.15s;">✓</div>
+            <div style="font-size:0.82rem; color:#a7f3d0;">مكتملة</div>
+          </div>
+          <div class="stage-result-card">
+            <div>المرحلة ٣: القلعة</div>
+            <div class="check-anim" style="animation-delay:0.3s;">✓</div>
+            <div style="font-size:0.82rem; color:#a7f3d0;">مكتملة</div>
+          </div>
+        </div>
+
+        <div class="meta-badges">
+          <span class="badge" id="finalScoreBadge">⭐ النتيجة النهائية: 0</span>
+          <span class="badge" id="finalCoinsBadge">🪙 العملات الذهبية: 0</span>
+          <span class="badge">👩‍🏫 المعلمة: روان المنصور</span>
+        </div>
+
+        <button class="btn btn-primary" id="btnPlayAgainEnd" style="font-size: 1.02rem; padding: 10px 24px;">
+          🔄 العب مرة أخرى
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="touch-pad" id="touchPad">
+    <button class="btn btn-secondary" id="btnMoveLeft" type="button">⬅️ يسار</button>
+    <button class="btn btn-primary" id="btnJumpPad" type="button">⬆️ قفز</button>
+    <button class="btn btn-secondary" id="btnMoveRight" type="button">يمين ➡️</button>
+    <button class="btn btn-success" id="btnModeToggle" type="button">🕹️ وضع: يدوي</button>
+  </div>
+
+  <div class="mobile-hint">
+    💡 متوافق مع الجوال والكمبيوتر واللوحي • استخدم الأسهم (⬅️ ➡️) أو أزرار اللمس للتحريك، و(Space / ⬆️ / النقر) للقفز
+  </div>
+</div>
+
+<script>
+(() => {
+  // =========================================================================
+  // 1. نظام الصوت المتكامل عبر Web Audio API (بدون أي ملفات خارجية)
+  // =========================================================================
+  class SoundEngine {
+    constructor() {
+      this.ctx = null;
+      this.enabled = true;
+      this.bgmTimer = null;
+      this.bgmStep = 0;
+    }
+
+    ensureContext() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          this.ctx = new AudioCtx();
+        }
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+    }
+
+    toggle() {
+      this.enabled = !this.enabled;
+      if (!this.enabled) {
+        this.stopBgm();
+      } else if (gameState.phase === "playing") {
+        this.startBgm();
+      }
+      return this.enabled;
+    }
+
+    playTone(freq, duration, type = "square", gainVal = 0.08, delay = 0, slideTo = null) {
+      if (!this.enabled) return;
+      this.ensureContext();
+      if (!this.ctx) return;
+
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+      }
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    jump() {
+      this.playTone(240, 0.16, "square", 0.07, 0, 560);
+    }
+
+    coin() {
+      this.playTone(987.77, 0.08, "sine", 0.09, 0);
+      this.playTone(1318.51, 0.18, "sine", 0.09, 0.075);
+    }
+
+    powerup() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((n, idx) => {
+        this.playTone(n, 0.11, "triangle", 0.1, idx * 0.07);
+      });
+    }
+
+    questionBox() {
+      this.playTone(440, 0.1, "triangle", 0.09, 0);
+      this.playTone(554.37, 0.1, "triangle", 0.09, 0.09);
+      this.playTone(659.25, 0.16, "triangle", 0.09, 0.18);
+    }
+
+    correct() {
+      this.playTone(523.25, 0.1, "triangle", 0.1, 0);
+      this.playTone(659.25, 0.1, "triangle", 0.1, 0.09);
+      this.playTone(783.99, 0.1, "triangle", 0.1, 0.18);
+      this.playTone(1046.5, 0.25, "triangle", 0.11, 0.27);
+    }
+
+    wrong() {
+      this.playTone(240, 0.15, "sawtooth", 0.08, 0, 170);
+      this.playTone(170, 0.22, "sawtooth", 0.08, 0.14, 115);
+    }
+
+    stomp() {
+      this.playTone(320, 0.09, "square", 0.08, 0, 120);
+    }
+
+    stageClear() {
+      const melody = [
+        [523.25, 0.12, 0],
+        [659.25, 0.12, 0.12],
+        [783.99, 0.12, 0.24],
+        [1046.5, 0.28, 0.36]
+      ];
+      melody.forEach(([f, d, t]) => this.playTone(f, d, "square", 0.07, t));
+    }
+
+    victoryFanfare() {
+      this.stopBgm();
+      const fanfare = [
+        { f: 523.25, d: 0.14, t: 0.00, type: "triangle", g: 0.12 },
+        { f: 659.25, d: 0.14, t: 0.14, type: "triangle", g: 0.12 },
+        { f: 783.99, d: 0.14, t: 0.28, type: "triangle", g: 0.12 },
+        { f: 1046.50, d: 0.28, t: 0.42, type: "triangle", g: 0.14 },
+        { f: 783.99, d: 0.14, t: 0.72, type: "triangle", g: 0.11 },
+        { f: 1046.50, d: 0.42, t: 0.88, type: "triangle", g: 0.14 },
+        { f: 587.33, d: 0.14, t: 1.38, type: "square", g: 0.06 },
+        { f: 739.99, d: 0.14, t: 1.52, type: "square", g: 0.06 },
+        { f: 880.00, d: 0.14, t: 1.66, type: "square", g: 0.06 },
+        { f: 1174.66, d: 0.30, t: 1.80, type: "square", g: 0.07 },
+        { f: 1046.50, d: 0.16, t: 2.14, type: "triangle", g: 0.12 },
+        { f: 1174.66, d: 0.16, t: 2.32, type: "triangle", g: 0.12 },
+        { f: 1318.51, d: 0.55, t: 2.50, type: "triangle", g: 0.15 },
+        { f: 130.81, d: 0.36, t: 0.00, type: "sine", g: 0.14 },
+        { f: 196.00, d: 0.36, t: 0.36, type: "sine", g: 0.14 },
+        { f: 130.81, d: 0.45, t: 0.72, type: "sine", g: 0.14 },
+        { f: 146.83, d: 0.45, t: 1.38, type: "sine", g: 0.14 },
+        { f: 196.00, d: 0.45, t: 1.84, type: "sine", g: 0.14 },
+        { f: 261.63, d: 0.65, t: 2.40, type: "sine", g: 0.16 }
+      ];
+
+      fanfare.forEach(n => this.playTone(n.f, n.d, n.type, n.g, n.t));
+    }
+
+    startBgm() {
+      if (!this.enabled) return;
+      this.stopBgm();
+      const patterns = [
+        [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00],
+        [220.00, 261.63, 329.63, 440.00, 329.63, 261.63, 246.94, 329.63],
+        [196.00, 246.94, 293.66, 392.00, 349.23, 293.66, 246.94, 293.66]
+      ];
+      this.bgmTimer = setInterval(() => {
+        if (!this.enabled || gameState.phase !== "playing") return;
+        const pat = patterns[(gameState.stage - 1) % patterns.length];
+        const note = pat[this.bgmStep % pat.length];
+        this.playTone(note, 0.14, "triangle", 0.032, 0);
+        this.bgmStep++;
+      }, 240);
+    }
+
+    stopBgm() {
+      if (this.bgmTimer) {
+        clearInterval(this.bgmTimer);
+        this.bgmTimer = null;
+      }
+    }
+  }
+
+  const sound = new SoundEngine();
+
+  // =========================================================================
+  // 2. بنك الأسئلة لمنهج المهارات الرقمية - الصف السادس الابتدائي (ف1)
+  // =========================================================================
+  const QUESTION_BANK = {
+    1: [
+      {
+        lesson: "الوحدة ١ • الدرس ١: مقدمة إلى النمذجة ثلاثية الأبعاد",
+        q: "في نظام الإحداثيات ثلاثي الأبعاد عند وضع شكل مثل المكعب، ماذا يمثل المحور (Z)؟",
+        options: [
+          "ارتفاع المكعب",
+          "عرض المكعب فقط",
+          "لون خلفية المنصة",
+          "عدد السجلات في الجدول"
+        ],
+        correct: 0,
+        explain: "ممتاز! في نظام الإحداثيات ثلاثي الأبعاد يمثل المحور Z الارتفاع، بينما يمثل المحوران X وY العرض والطول."
+      },
+      {
+        lesson: "الوحدة ١ • الدرس ٢: معالجة الأشكال ثلاثية الأبعاد",
+        q: "ما الأشكال الرئيسية المستخدمة في تصميم حامل المستلزمات المكتبية في الدرس الثاني؟",
+        options: [
+          "أسطوانتان وصندوق واحد وسقف واحد",
+          "ثلاث كرات ومكعب واحد فقط",
+          "مخطط عمودي ومخطط دائري مجوف",
+          "جدول بيانات وسجل واحد"
+        ],
+        correct: 0,
+        explain: "أحسنت! يعتمد تصميم حامل المستلزمات المكتبية على أسطوانتين وصندوق واحد وسقف واحد، ويمكن مضاعفة الأسطوانة من أدوات التحرير."
+      },
+      {
+        lesson: "الوحدة ٢ • الدرس ١: تنفيذ العمليات الحسابية",
+        q: "ما ناتج الصيغة الحسابية (5+2)*3 عند حسابها في مايكروسوفت إكسل؟",
+        options: [
+          "21",
+          "11",
+          "17",
+          "30"
+        ],
+        correct: 0,
+        explain: "رائع! تُنفّذ العملية داخل الأقواس أولًا (5 + 2 = 7)، ثم يُضرب الناتج في 3 ليكون 21."
+      },
+      {
+        lesson: "الوحدة ٢ • الدرس ١: تنفيذ العمليات الحسابية",
+        q: "ماذا يحدث إذا حُذف الرمز (=) من بداية صيغة في مايكروسوفت إكسل؟",
+        options: [
+          "يتم التعامل مع المعادلة كنص ولن تُجرى الحسابات",
+          "تُحسب النتيجة تلقائيًا بلون أحمر",
+          "يُحذف العمود بالكامل من الورقة",
+          "يتحول الملف إلى قاعدة بيانات"
+        ],
+        correct: 0,
+        explain: "ممتاز! تبدأ الصيغ في إكسل بالرمز (=)؛ وحذفه يجعل إكسل يتعامل مع الإدخال كنص عادي دون حساب."
+      },
+      {
+        lesson: "الوحدة ٢ • الدرس ٢: المخططات البيانية",
+        q: "ما المخططات البيانية الواردة في الدرس الثاني من وحدة جداول البيانات؟",
+        options: [
+          "المخطط العمودي، والخطي، والدائري، والدائري المجوف",
+          "مخطط المتاهة ومخطط المركبة الفضائية",
+          "مخطط الحقول والسجلات فقط",
+          "مخطط المحور Z فقط"
+        ],
+        correct: 0,
+        explain: "أحسنت! وردت في الدرس المخططات العمودية والخطية والدائرية والدائرية المجوفة لتسهيل فهم البيانات."
+      }
+    ],
+    2: [
+      {
+        lesson: "الوحدة ٢ • الدرس ٣: الفرز والتصفية",
+        q: "ما العبارة الصحيحة حول فرز البيانات وتصفيتها في جداول البيانات؟",
+        options: [
+          "يمكن فرز البيانات بأكثر من عمود، وتعرض التصفية البيانات التي تلبي معايير محددة فقط",
+          "لا يمكن تطبيق الفرز والتصفية إلا على الأرقام فقط",
+          "التصفية تحذف السجلات نهائيًا من الجدول",
+          "الفرز يقتصر على اتجاه واحد فقط ولا يشمل الأبجدي والرقمي"
+        ],
+        correct: 0,
+        explain: "ممتاز! يرتّب الفرز البيانات وفق معيار محدد، وتعرض التصفية الصفوف المطابقة للمعايير مع بقاء السجلات دون حذف."
+      },
+      {
+        lesson: "الوحدة ٣ • الدرس ١: مقدمة عن قواعد البيانات",
+        q: "ما الفرق الصحيح بين (البيانات) و(المعلومات) في مقدمة قواعد البيانات؟",
+        options: [
+          "البيانات هي الحقائق الأولية الظاهرة، والمعلومات هي المعاني والمعارف المترابطة التي يدركها الإنسان",
+          "البيانات هي المعاني المترابطة، والمعلومات هي أرقام عشوائية بلا معنى",
+          "لا يوجد فرق بين البيانات والمعلومات نهائيًا",
+          "المعلومات هي مدخلات خام فقط ولا تُفهم"
+        ],
+        correct: 0,
+        explain: "أحسنت! البيانات حقائق أولية، وعند تنظيمها وربطها تصبح معلومات واضحة يسهل فهمها."
+      },
+      {
+        lesson: "الوحدة ٣ • الدرس ١: مقدمة عن قواعد البيانات",
+        q: "أي مثال يعبّر عن (البيانات العددية) مقارنة بـ(البيانات الأبجدية)؟",
+        options: [
+          "عدد الأشخاص الذين زاروا المتحف خلال العام (بيانات عددية)، واسم دولة مثل المملكة العربية السعودية (بيانات أبجدية)",
+          "اسم دولة مثل المملكة العربية السعودية (بيانات عددية)، ورقم 50 (بيانات أبجدية)",
+          "البيانات العددية تتكون من حروف ورموز فقط",
+          "البيانات الأبجدية لا تحتوي على حروف أو فراغات"
+        ],
+        correct: 0,
+        explain: "رائع! البيانات العددية تقيس كميات وأعدادًا، بينما البيانات الأبجدية تتكون من الحروف والفراغات كاسم دولة."
+      },
+      {
+        lesson: "الوحدة ٣ • الدرس ٢: إنشاء قاعدة بيانات",
+        q: "ما البرامج الشائعة التي ذُكرت لإنشاء قواعد البيانات في الدرس الثاني؟",
+        options: [
+          "مايكروسوفت أكسس (Microsoft Access) وليبر أوفيس بيس (LibreOffice Base)",
+          "برنامج الرسام ثنائي الأبعاد فقط",
+          "برنامج مشغل الوسائط الصوتية",
+          "برنامج قارئ الكتب الإلكترونية فقط"
+        ],
+        correct: 0,
+        explain: "ممتاز! من البرامج الشائعة لإنشاء قواعد البيانات مايكروسوفت أكسس وليبر أوفيس بيس."
+      },
+      {
+        lesson: "الوحدة ٤ • الدرس ١: التكرار في سكراتش",
+        q: "كيف تعمل لبنة (كرر حتى) في مقطع التحقق من كلمة المرور أو المتاهة في سكراتش؟",
+        options: [
+          "تكرر تنفيذ اللبنات بداخلها طالما كان الشرط خطأ، وعندما يصبح الشرط صحيحًا يتوقف التكرار وتُنفّذ اللبنة التالية",
+          "تتوقف فورًا إذا كان الشرط خطأ وتستمر إذا كان صحيحًا",
+          "تنفّذ اللبنة مرة واحدة فقط دون فحص الشرط",
+          "تحذف الكائن من المنصة عند تحقق الشرط"
+        ],
+        correct: 0,
+        explain: "أحسنت! لبنة (كرر حتى) تواصل التكرار ما دام الشرط غير متحقق، وتنتقل لما بعدها بمجرد تحقق الشرط."
+      }
+    ],
+    3: [
+      {
+        lesson: "الوحدة ٤ • الدرس ٢: برمجة العمليات الحسابية",
+        q: "ما العبارة الصحيحة حول (المتغيرات) في سكراتش؟",
+        options: [
+          "يشير المتغير إلى مكان في الذاكرة لتخزين البيانات، ويمكن حذف أو إعادة تسمية المتغير وتغيير قيمته",
+          "يسمح سكراتش بمتغير واحد فقط لكل كائن ولا يمكن تغيير قيمته",
+          "تُكتب أسماء المتغيرات باللغة الإنجليزية فقط ولا تُقبل الشرطة السفلية",
+          "المتغير لا يملك اسمًا ولا يخزن أي قيمة أثناء التنفيذ"
+        ],
+        correct: 0,
+        explain: "رائع! يخزن المتغير بيانات أثناء التنفيذ، ويمكن تغيير قيمته أو إعادة تسميته أو حذفه."
+      },
+      {
+        lesson: "الوحدة ٤ • الدرس ٢: برمجة العمليات الحسابية",
+        q: "ما الرمز البرمجي المقابل لعملية الضرب (2×4) في معاملات سكراتش؟",
+        options: [
+          "2*4",
+          "2/4",
+          "2+4",
+          "2-4"
+        ],
+        correct: 0,
+        explain: "ممتاز! في المعاملات البرمجية يُستخدم رمز النجمة (*) للضرب ورمز الشرطة المائلة (/) للقسمة."
+      },
+      {
+        lesson: "الوحدة ٤ • الدرس ٣: اتخاذ القرارات",
+        q: "في مقطع المقارنة بين رقمين باستخدام لبنة (إذا y < x) وإلا، إذا كانت x = 8 و y = 12 فما النتيجة؟",
+        options: [
+          "الرقم الثاني أكبر من الرقم الأول",
+          "الرقم الأول أكبر من الرقم الثاني",
+          "الرقمان متساويان دائمًا",
+          "لا يظهر أي نص على المنصة"
+        ],
+        correct: 0,
+        explain: "أحسنت! لأن 12 < 8 غير صحيحة، ينتقل التنفيذ إلى قسم (وإلا) ليظهر: الرقم الثاني أكبر من الرقم الأول."
+      },
+      {
+        lesson: "الوحدة ٤ • الدرس ٣: اتخاذ القرارات",
+        q: "متى تُستخدم لبنة (إذا ... وإلا) في برمجة سكراتش؟",
+        options: [
+          "عند اتخاذ قرار لتحديد ما يُنفّذ عندما يكون الشرط صحيحًا وما يُنفّذ عندما يكون الشرط خطأ",
+          "لتنسيق الهوامش واتجاه الصفحة في جدول البيانات",
+          "لإنشاء قاعدة بيانات جديدة في أكسس",
+          "لتحديد أنواع البيانات الأبجدية فقط"
+        ],
+        correct: 0,
+        explain: "رائع! لبنة (إذا ... وإلا) تحدد سلوك البرنامج في حالتي تحقق الشرط أو عدم تحققه."
+      },
+      {
+        lesson: "الوحدة ٤ • مراجعة الوحدة واختبر نفسك",
+        q: "أي عبارة صحيحة ضمن مراجعة قواعد البيانات والفرز والتصفية ولبنات سكراتش؟",
+        options: [
+          "يمكن أن تحتوي قاعدة البيانات على جداول متعددة، ويمكن تداخل لبنة كرّر حتى داخل لبنة كرّر حتى أخرى",
+          "تحتوي قاعدة البيانات على جدول واحد فقط ولا يمكن تداخل لبنات كرّر حتى",
+          "يتكون الحقل في قاعدة البيانات من عدة سجلات كاملة",
+          "لا يمكن ربط سلسلتين نصيتين باستخدام معامل التشغيل (+)"
+        ],
+        correct: 0,
+        explain: "ممتاز جدًا! قاعدة البيانات قد تضم جداول متعددة، ويمكن استخدام تداخل اللبنات وتنظيم البيانات بوضوح."
+      }
+    ]
+  };
+
+  // =========================================================================
+  // 3. حالة اللعبة والكيانات التفاعلية (Canvas Engine)
+  // =========================================================================
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const GROUND_Y = 445;
+  const STAGE_LENGTH = 6200;
+
+  const gameState = {
+    phase: "start",
+    stage: 1,
+    score: 0,
+    coins: 0,
+    time: 0,
+    shakeTime: 0,
+    bannerTimer: 0,
+    bannerText: "",
+    activeQuestion: null,
+    activeQuestionBox: null,
+    askedIds: new Set(),
+    autoMode: false,
+    input: {
+      left: false,
+      right: false
+    },
+    player: {
+      x: 120,
+      y: GROUND_Y,
+      vx: 0,
+      vy: 0,
+      width: 38,
+      height: 48,
+      onGround: true,
+      big: false,
+      invuln: 0,
+      runFrame: 0,
+      facing: 1
+    },
+    cameraX: 0,
+    coinsList: [],
+    mushrooms: [],
+    ghosts: [],
+    bridges: [],
+    qBoxes: [],
+    particles: [],
+    floatingTexts: [],
+    dragon: null,
+    fireballs: [],
+    castle: null
+  };
+
+  function resetAllGame() {
+    sound.stopBgm();
+    gameState.stage = 1;
+    gameState.score = 0;
+    gameState.coins = 0;
+    gameState.time = 0;
+    gameState.shakeTime = 0;
+    gameState.askedIds.clear();
+    gameState.player.big = false;
+    gameState.player.invuln = 0;
+    loadStage(1);
+    updateHud();
+  }
+
+  function loadStage(stageNum) {
+    gameState.stage = stageNum;
+    gameState.cameraX = 0;
+    gameState.fireballs = [];
+    gameState.particles = [];
+    gameState.floatingTexts = [];
+
+    gameState.player.x = 110;
+    gameState.player.y = GROUND_Y;
+    gameState.player.vy = 0;
+    gameState.player.vx = gameState.autoMode ? (220 + (stageNum - 1) * 28) : 0;
+    gameState.player.facing = 1;
+    gameState.player.onGround = true;
+    gameState.player.invuln = 0.8;
+
+    const stageTitles = {
+      1: "المرحلة ١: المروج الرقمية الخضراء",
+      2: "المرحلة ٢: كهف الأشباح والجسور المعلقة",
+      3: "المرحلة ٣: قلعة التنين والحمم البركانية"
+    };
+    gameState.bannerText = stageTitles[stageNum] || `المرحلة ${stageNum}`;
+    gameState.bannerTimer = 2.4;
+
+    gameState.coinsList = [];
+    for (let x = 320; x < STAGE_LENGTH - 350; x += 170) {
+      const arcY = (x / 170) % 2 === 0 ? GROUND_Y - 42 : GROUND_Y - 115;
+      gameState.coinsList.push({
+        x,
+        y: arcY,
+        r: 13,
+        collected: false,
+        phase: x * 0.02
+      });
+    }
+
+    gameState.mushrooms = [
+      { x: 640, y: GROUND_Y - 18, vx: 85, r: 17, active: true },
+      { x: 1850, y: GROUND_Y - 18, vx: 95, r: 17, active: true }
+    ];
+
+    gameState.ghosts = [];
+    const ghostPositions =
+      stageNum === 1
+        ? [1350, 2950, 4450]
+        : stageNum === 2
+        ? [820, 1780, 2860, 3980, 5040]
+        : [920, 1940, 3080, 4220, 5180];
+
+    ghostPositions.forEach((gx, i) => {
+      gameState.ghosts.push({
+        baseX: gx,
+        x: gx,
+        y: GROUND_Y - 45,
+        r: 22,
+        alive: true,
+        phase: i * 1.4,
+        speed: 70 + stageNum * 18
+      });
+    });
+
+    gameState.bridges = [
+      { x: 960, y: GROUND_Y - 75, w: 150, h: 18 },
+      { x: 2040, y: GROUND_Y - 95, w: 170, h: 18 },
+      { x: 3240, y: GROUND_Y - 80, w: 160, h: 18 },
+      { x: 4460, y: GROUND_Y - 90, w: 170, h: 18 }
+    ];
+
+    gameState.qBoxes = [
+      { id: `${stageNum}-q1`, x: 1120, y: GROUND_Y - 135, size: 44, answered: false, bounce: 0 },
+      { id: `${stageNum}-q2`, x: 2220, y: GROUND_Y - 135, size: 44, answered: false, bounce: 0 },
+      { id: `${stageNum}-q3`, x: 3340, y: GROUND_Y - 135, size: 44, answered: false, bounce: 0 },
+      { id: `${stageNum}-q4`, x: 4480, y: GROUND_Y - 135, size: 44, answered: false, bounce: 0 },
+      { id: `${stageNum}-q5`, x: 5520, y: GROUND_Y - 135, size: 46, answered: false, bounce: 0 }
+    ];
+
+    if (stageNum === 3) {
+      gameState.dragon = {
+        x: 5260,
+        y: GROUND_Y - 84,
+        w: 84,
+        h: 84,
+        alive: true,
+        hp: 2,
+        fireCooldown: 1.4,
+        bobPhase: 0
+      };
+    } else {
+      gameState.dragon = null;
+    }
+
+    gameState.castle = {
+      x: STAGE_LENGTH - 240,
+      y: GROUND_Y - 170,
+      w: 150,
+      h: 170
+    };
+
+    updateHud();
+  }
+
+  function updateHud() {
+    document.getElementById("hudStage").textContent = `المرحلة: ${gameState.stage} / 3`;
+    document.getElementById("hudCoins").textContent = `🪙 العملات: ${gameState.coins}`;
+    document.getElementById("hudScore").textContent = `⭐ النقاط: ${gameState.score}`;
+  }
+
+  function spawnParticles(x, y, color, count = 12) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+      const spd = 70 + Math.random() * 150;
+      gameState.particles.push({
+        x,
+        y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 60,
+        life: 0.55 + Math.random() * 0.25,
+        maxLife: 0.8,
+        color,
+        size: 4 + Math.random() * 4
+      });
+    }
+  }
+
+  function spawnFloatingText(x, y, text, color = "#ffd43b") {
+    gameState.floatingTexts.push({
+      x,
+      y,
+      text,
+      color,
+      life: 1.0
+    });
+  }
+
+  function evaluateAutoJump() {
+    const p = gameState.player;
+    if (!p.onGround) return;
+
+    for (const g of gameState.ghosts) {
+      if (!g.alive) continue;
+      const dx = g.x - p.x;
+      if (dx > 15 && dx < 125) {
+        triggerJump();
+        return;
+      }
+    }
+
+    if (gameState.dragon && gameState.dragon.alive) {
+      const dx = gameState.dragon.x - p.x;
+      if (dx > 20 && dx < 145) {
+        triggerJump();
+        return;
+      }
+    }
+
+    for (const fb of gameState.fireballs) {
+      const dx = fb.x - p.x;
+      if (dx > 0 && dx < 130) {
+        triggerJump();
+        return;
+      }
+    }
+
+    for (const qb of gameState.qBoxes) {
+      if (qb.answered) continue;
+      const dx = qb.x - p.x;
+      if (dx > -10 && dx < 95) {
+        triggerJump();
+        return;
+      }
+    }
+
+    for (const br of gameState.bridges) {
+      const dx = br.x - p.x;
+      if (dx > 10 && dx < 110) {
+        triggerJump();
+        return;
+      }
+    }
+
+    if (Math.sin(gameState.time * 3.1) > 0.94) {
+      triggerJump();
+    }
+  }
+
+  function triggerJump() {
+    const p = gameState.player;
+    if (!p.onGround) return;
+    p.vy = -590;
+    p.onGround = false;
+    sound.jump();
+    spawnParticles(p.x, p.y, "#ffffff", 6);
+  }
+
+  // =========================================================================
+  // 4. إدارة الأسئلة التعليمية والتنقل بين المراحل
+  // =========================================================================
+  function pickQuestionForStage(stageNum) {
+    const pool = QUESTION_BANK[stageNum] || QUESTION_BANK[1];
+    const available = pool.filter((_, idx) => !gameState.askedIds.has(`${stageNum}-${idx}`));
+    const source = available.length > 0 ? available : pool;
+    const chosen = source[Math.floor(Math.random() * source.length)];
+    const origIdx = pool.indexOf(chosen);
+    gameState.askedIds.add(`${stageNum}-${origIdx}`);
+    return chosen;
+  }
+
+  function openQuestionModal(qBox) {
+    gameState.phase = "question";
+    gameState.activeQuestionBox = qBox;
+    const qData = pickQuestionForStage(gameState.stage);
+    gameState.activeQuestion = qData;
+
+    sound.questionBox();
+    qBox.bounce = 1;
+
+    document.getElementById("qStageLabel").textContent = `المرحلة ${gameState.stage} من 3`;
+    document.getElementById("qProgressLabel").textContent = `مراجعة المهارات الرقمية — سادس ابتدائي (ف1)`;
+
+    let qHtml = qData.lesson ? `<div style="font-size:0.84rem; color:#93c5fd; margin-bottom:6px;">${escapeHtml(qData.lesson)}</div><div>${escapeHtml(qData.q)}</div>` : `<div>${escapeHtml(qData.q)}</div>`;
+    if (qData.math) {
+      qHtml += `<div style="margin-top:8px;"><span class="math-expr">${escapeHtml(qData.math)}</span></div>`;
+    }
+    document.getElementById("questionText").innerHTML = qHtml;
+
+    const feedback = document.getElementById("feedbackBox");
+    feedback.className = "feedback-box";
+    feedback.textContent = "اختر الإجابة الصحيحة؛ لا يمكن الانتقال حتى تكون الإجابة صحيحة!";
+
+    const grid = document.getElementById("optionsGrid");
+    grid.innerHTML = "";
+
+    const indexedOptions = qData.options.map((text, idx) => ({
+      text,
+      isCorrect: idx === qData.correct
+    }));
+
+    for (let i = indexedOptions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+    }
+
+    indexedOptions.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = formatOptionText(opt.text);
+      btn.addEventListener("click", () => handleAnswerSelection(btn, opt.isCorrect, qData.explain));
+      grid.appendChild(btn);
+    });
+
+    document.getElementById("questionOverlay").classList.remove("hidden");
+  }
+
+  function formatOptionText(txt) {
+    if (/^[0-9+\-×÷=().\s°*/]+$/.test(txt) && /[0-9]/.test(txt)) {
+      return `<span class="math-expr">${escapeHtml(txt)}</span>`;
+    }
+    return escapeHtml(txt);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function handleAnswerSelection(btn, isCorrect, explainText) {
+    const feedback = document.getElementById("feedbackBox");
+    const allBtns = document.querySelectorAll(".option-btn");
+
+    if (isCorrect) {
+      allBtns.forEach(b => (b.disabled = true));
+      btn.classList.add("correct");
+      sound.correct();
+
+      gameState.score += 150;
+      gameState.coins += 5;
+      updateHud();
+
+      feedback.className = "feedback-box ok";
+      feedback.textContent = `✅ ${explainText} (+150 نقطة، +5 عملات)`;
+
+      if (gameState.activeQuestionBox) {
+        gameState.activeQuestionBox.answered = true;
+      }
+
+      setTimeout(() => {
+        document.getElementById("questionOverlay").classList.add("hidden");
+        const completedBox = gameState.activeQuestionBox;
+        gameState.activeQuestionBox = null;
+
+        if (completedBox && completedBox.x >= 5450) {
+          advanceStageOrFinish();
+        } else {
+          gameState.phase = "playing";
+          sound.startBgm();
+        }
+      }, 1150);
+    } else {
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      sound.wrong();
+      gameState.score = Math.max(0, gameState.score - 20);
+      updateHud();
+
+      feedback.className = "feedback-box err";
+      feedback.textContent = "❌ إجابة غير صحيحة، يمكنك المحاولة مرة أخرى باختيار بديل آخر!";
+    }
+  }
+
+  function advanceStageOrFinish() {
+    if (gameState.stage < 3) {
+      sound.stageClear();
+      gameState.score += 250;
+      loadStage(gameState.stage + 1);
+      gameState.phase = "playing";
+      sound.startBgm();
+    } else {
+      gameState.score += 500;
+      updateHud();
+      gameState.phase = "victory";
+      sound.victoryFanfare();
+      document.getElementById("finalScoreBadge").textContent = `⭐ النتيجة النهائية: ${gameState.score}`;
+      document.getElementById("finalCoinsBadge").textContent = `🪙 العملات الذهبية: ${gameState.coins}`;
+      document.getElementById("victoryOverlay").classList.remove("hidden");
+    }
+  }
+
+  // =========================================================================
+  // 5. تحديث الفيزياء والرسوم على Canvas
+  // =========================================================================
+  function updateGame(dt) {
+    if (gameState.phase !== "playing") return;
+
+    gameState.time += dt;
+    if (gameState.shakeTime > 0) {
+      gameState.shakeTime = Math.max(0, gameState.shakeTime - dt);
+    }
+    if (gameState.bannerTimer > 0) {
+      gameState.bannerTimer = Math.max(0, gameState.bannerTimer - dt);
+    }
+
+    const p = gameState.player;
+    if (p.invuln > 0) {
+      p.invuln = Math.max(0, p.invuln - dt);
+    }
+
+    if (gameState.autoMode) {
+      evaluateAutoJump();
+    }
+
+    const moveSpeed = 245 + (gameState.stage - 1) * 24;
+    if (gameState.input.right && !gameState.input.left) {
+      p.vx = moveSpeed;
+      p.facing = 1;
+    } else if (gameState.input.left && !gameState.input.right) {
+      p.vx = -moveSpeed;
+      p.facing = -1;
+    } else if (!gameState.autoMode) {
+      p.vx = 0;
+    } else {
+      p.vx = moveSpeed;
+      p.facing = 1;
+    }
+
+    p.x = Math.max(40, Math.min(STAGE_LENGTH - 80, p.x + p.vx * dt));
+    p.vy += 1480 * dt;
+    p.y += p.vy * dt;
+
+    p.onGround = false;
+
+    if (p.vy >= 0) {
+      for (const br of gameState.bridges) {
+        if (
+          p.x + p.width * 0.35 > br.x &&
+          p.x - p.width * 0.35 < br.x + br.w &&
+          p.y >= br.y &&
+          p.y - p.vy * dt <= br.y + 12
+        ) {
+          p.y = br.y;
+          p.vy = 0;
+          p.onGround = true;
+        }
+      }
+    }
+
+    if (p.y >= GROUND_Y) {
+      p.y = GROUND_Y;
+      p.vy = 0;
+      p.onGround = true;
+    }
+
+    if (p.onGround && Math.abs(p.vx) > 5) {
+      p.runFrame += dt * 13;
+    }
+
+    const targetCamX = Math.max(0, Math.min(STAGE_LENGTH - canvas.width, p.x - 240));
+    gameState.cameraX += (targetCamX - gameState.cameraX) * Math.min(1, dt * 8);
+
+    for (const c of gameState.coinsList) {
+      if (c.collected) continue;
+      const dx = p.x - c.x;
+      const dy = p.y - p.height * 0.5 - c.y;
+      if (Math.hypot(dx, dy) < c.r + 24) {
+        c.collected = true;
+        gameState.coins += 1;
+        gameState.score += 25;
+        sound.coin();
+        spawnParticles(c.x, c.y, "#ffd43b", 9);
+        spawnFloatingText(c.x, c.y - 10, "+1 🪙", "#ffd43b");
+        updateHud();
+      }
+    }
+
+    for (const m of gameState.mushrooms) {
+      if (!m.active) continue;
+      m.x += m.vx * dt;
+      if (m.x < 200 || m.x > STAGE_LENGTH - 300) m.vx *= -1;
+
+      const dx = p.x - m.x;
+      const dy = p.y - p.height * 0.5 - m.y;
+      if (Math.hypot(dx, dy) < m.r + 24) {
+        m.active = false;
+        p.big = true;
+        gameState.score += 100;
+        sound.powerup();
+        spawnParticles(m.x, m.y, "#ff4d4d", 14);
+        spawnFloatingText(m.x, m.y - 16, "قوة الفطر! 🍄", "#ff8787");
+        updateHud();
+      }
+    }
+
+    for (const g of gameState.ghosts) {
+      if (!g.alive) continue;
+      g.phase += dt * 2.4;
+      g.x = g.baseX + Math.sin(g.phase) * 75;
+      g.y = GROUND_Y - 46 + Math.cos(g.phase * 1.5) * 18;
+
+      const dx = p.x - g.x;
+      const dy = p.y - p.height * 0.5 - g.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < g.r + 20) {
+        if (p.vy > 0 && p.y - p.vy * dt <= g.y + 8) {
+          g.alive = false;
+          p.vy = -420;
+          gameState.score += 120;
+          sound.stomp();
+          spawnParticles(g.x, g.y, "#e2e8f0", 14);
+          spawnFloatingText(g.x, g.y - 14, "+120 👻", "#e2e8f0");
+          updateHud();
+        } else if (p.invuln <= 0) {
+          handlePlayerHit();
+        }
+      }
+    }
+
+    if (gameState.dragon && gameState.dragon.alive) {
+      const dr = gameState.dragon;
+      dr.bobPhase += dt * 2.6;
+      dr.y = GROUND_Y - 84 + Math.sin(dr.bobPhase) * 14;
+      dr.fireCooldown -= dt;
+
+      if (dr.fireCooldown <= 0 && Math.abs(dr.x - p.x) < 620) {
+        dr.fireCooldown = 2.1;
+        gameState.fireballs.push({
+          x: dr.x - 15,
+          y: dr.y + 26,
+          vx: -290,
+          vy: -40,
+          r: 12
+        });
+      }
+
+      const dx = p.x - (dr.x + dr.w * 0.5);
+      const dy = p.y - (dr.y + dr.h * 0.5);
+      if (Math.abs(dx) < 42 && Math.abs(dy) < 46) {
+        if (p.vy > 0 && p.y - p.vy * dt <= dr.y + 18) {
+          dr.hp -= 1;
+          p.vy = -460;
+          sound.stomp();
+          gameState.shakeTime = 0.25;
+          spawnParticles(dr.x + 40, dr.y + 30, "#ff922b", 18);
+          if (dr.hp <= 0) {
+            dr.alive = false;
+            gameState.score += 350;
+            spawnFloatingText(dr.x, dr.y - 20, "هُزم التنين! 🐉", "#ffd43b");
+          } else {
+            gameState.score += 150;
+            spawnFloatingText(dr.x, dr.y - 20, "ضربة قوية! 🔥", "#ffa94d");
+          }
+          updateHud();
+        } else if (p.invuln <= 0) {
+          handlePlayerHit();
+        }
+      }
+    }
+
+    for (let i = gameState.fireballs.length - 1; i >= 0; i--) {
+      const fb = gameState.fireballs[i];
+      fb.x += fb.vx * dt;
+      fb.y += fb.vy * dt;
+      fb.vy += 120 * dt;
+
+      if (fb.x < gameState.cameraX - 80 || fb.y > GROUND_Y + 30) {
+        gameState.fireballs.splice(i, 1);
+        continue;
+      }
+
+      const dist = Math.hypot(p.x - fb.x, p.y - p.height * 0.5 - fb.y);
+      if (dist < fb.r + 18 && p.invuln <= 0) {
+        gameState.fireballs.splice(i, 1);
+        handlePlayerHit();
+      }
+    }
+
+    for (const qb of gameState.qBoxes) {
+      if (qb.bounce > 0) {
+        qb.bounce = Math.max(0, qb.bounce - dt * 4);
+      }
+      if (qb.answered) continue;
+
+      const boxCenterX = qb.x + qb.size * 0.5;
+      const boxCenterY = qb.y + qb.size * 0.5;
+      const dist = Math.hypot(p.x - boxCenterX, p.y - p.height * 0.5 - boxCenterY);
+
+      if (dist < qb.size * 0.72 + 16) {
+        sound.stopBgm();
+        openQuestionModal(qb);
+        return;
+      }
+    }
+
+    if (gameState.castle && p.x >= gameState.castle.x + 35) {
+      const remainingBox = gameState.qBoxes.find(b => !b.answered);
+      if (remainingBox) {
+        sound.stopBgm();
+        openQuestionModal(remainingBox);
+      } else {
+        advanceStageOrFinish();
+      }
+    }
+
+    for (let i = gameState.particles.length - 1; i >= 0; i--) {
+      const pt = gameState.particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vy += 420 * dt;
+      pt.life -= dt;
+      if (pt.life <= 0) gameState.particles.splice(i, 1);
+    }
+
+    for (let i = gameState.floatingTexts.length - 1; i >= 0; i--) {
+      const ft = gameState.floatingTexts[i];
+      ft.y -= 36 * dt;
+      ft.life -= dt;
+      if (ft.life <= 0) gameState.floatingTexts.splice(i, 1);
+    }
+  }
+
+  function handlePlayerHit() {
+    const p = gameState.player;
+    sound.wrong();
+    gameState.shakeTime = 0.3;
+    p.invuln = 1.3;
+    spawnParticles(p.x, p.y - 24, "#ff4d4d", 14);
+
+    if (p.big) {
+      p.big = false;
+      spawnFloatingText(p.x, p.y - 45, "حماية الفطر انقضت!", "#ffd43b");
+    } else {
+      gameState.score = Math.max(0, gameState.score - 30);
+      p.vy = -340;
+      spawnFloatingText(p.x, p.y - 45, "انتبه! -30", "#ff6b6b");
+      updateHud();
+    }
+  }
+
+  // =========================================================================
+  // 6. رسم المشاهد والخلفيات المتحركة والشخصيات والعقبات
+  // =========================================================================
+  function renderGame() {
+    ctx.save();
+
+    if (gameState.shakeTime > 0) {
+      const mag = gameState.shakeTime * 22;
+      ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+    }
+
+    drawBackground();
+
+    ctx.save();
+    ctx.translate(-gameState.cameraX, 0);
+
+    drawGroundAndLava();
+    drawBridges();
+    drawCoins();
+    drawMushrooms();
+    drawQuestionBoxes();
+    drawGhosts();
+    if (gameState.dragon && gameState.dragon.alive) {
+      drawDragon(gameState.dragon);
+    }
+    drawFireballs();
+    if (gameState.castle) {
+      drawCastle(gameState.castle);
+    }
+    drawMario(gameState.player);
+    drawParticlesAndTexts();
+
+    ctx.restore();
+
+    if (gameState.bannerTimer > 0) {
+      drawStageBanner();
+    }
+
+    ctx.restore();
+  }
+
+  function drawBackground() {
+    const st = gameState.stage;
+    const grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+
+    if (st === 1) {
+      grad.addColorStop(0, "#4ea8de");
+      grad.addColorStop(1, "#caf0f8");
+    } else if (st === 2) {
+      grad.addColorStop(0, "#19172e");
+      grad.addColorStop(1, "#3b2f63");
+    } else {
+      grad.addColorStop(0, "#2b0909");
+      grad.addColorStop(1, "#7c1d13");
+    }
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const sunX = 780 - ((gameState.cameraX * 0.04) % 500);
+    ctx.save();
+    if (st === 1) {
+      ctx.fillStyle = "#ffe066";
+      ctx.beginPath();
+      ctx.arc(sunX, 90, 38, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (st === 2) {
+      ctx.fillStyle = "#f8f9fa";
+      ctx.beginPath();
+      ctx.arc(sunX, 85, 30, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "rgba(255, 120, 30, 0.32)";
+      ctx.beginPath();
+      ctx.arc(sunX, 95, 58, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    const parallaxOffset = -(gameState.cameraX * 0.25) % 480;
+    for (let x = parallaxOffset - 120; x < canvas.width + 240; x += 240) {
+      if (st === 1) {
+        drawCloud(x, 85 + Math.sin(gameState.time + x) * 6, 1);
+        ctx.fillStyle = "#40c057";
+        ctx.beginPath();
+        ctx.arc(x + 90, GROUND_Y, 105, Math.PI, 0);
+        ctx.fill();
+      } else if (st === 2) {
+        ctx.fillStyle = "#ffd43b";
+        ctx.fillRect(x + 40, 60, 4, 4);
+        ctx.fillRect(x + 150, 115, 3, 3);
+      } else {
+        ctx.fillStyle = "#3d120e";
+        ctx.beginPath();
+        ctx.moveTo(x, GROUND_Y);
+        ctx.lineTo(x + 110, GROUND_Y - 150);
+        ctx.lineTo(x + 220, GROUND_Y);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+  }
+
+  function drawCloud(x, y, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+    ctx.beginPath();
+    ctx.arc(0, 0, 22, 0, Math.PI * 2);
+    ctx.arc(22, -6, 26, 0, Math.PI * 2);
+    ctx.arc(48, 0, 20, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawGroundAndLava() {
+    const st = gameState.stage;
+    const gHeight = canvas.height - GROUND_Y;
+
+    ctx.fillStyle = st === 1 ? "#8d5b4c" : st === 2 ? "#2b2d42" : "#211515";
+    ctx.fillRect(0, GROUND_Y, STAGE_LENGTH + 400, gHeight);
+
+    ctx.fillStyle = st === 1 ? "#37b24d" : st === 2 ? "#4c6ef5" : "#d9480f";
+    ctx.fillRect(0, GROUND_Y, STAGE_LENGTH + 400, 14);
+
+    if (st === 3) {
+      for (let x = 350; x < STAGE_LENGTH - 350; x += 420) {
+        const lavaW = 130;
+        ctx.fillStyle = "#ff4500";
+        ctx.fillRect(x, GROUND_Y + 4, lavaW, gHeight - 4);
+        ctx.fillStyle = "#ffd43b";
+        const wave = Math.sin(gameState.time * 6 + x) * 5;
+        ctx.fillRect(x + 12, GROUND_Y + 8 + wave, lavaW - 24, 10);
+      }
+    }
+  }
+
+  function drawBridges() {
+    for (const br of gameState.bridges) {
+      ctx.fillStyle = "#a65e2e";
+      ctx.fillRect(br.x, br.y, br.w, br.h);
+      ctx.strokeStyle = "#5c2e0e";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(br.x, br.y, br.w, br.h);
+
+      ctx.beginPath();
+      for (let wx = br.x + 30; wx < br.x + br.w; wx += 30) {
+        ctx.moveTo(wx, br.y);
+        ctx.lineTo(wx, br.y + br.h);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function drawCoins() {
+    for (const c of gameState.coinsList) {
+      if (c.collected) continue;
+      const bobY = c.y + Math.sin(gameState.time * 5 + c.phase) * 5;
+      const scaleX = Math.max(0.28, Math.abs(Math.cos(gameState.time * 4 + c.phase)));
+
+      ctx.save();
+      ctx.translate(c.x, bobY);
+      ctx.scale(scaleX, 1);
+
+      ctx.fillStyle = "#ffd43b";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, c.r, c.r + 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#e67700";
+      ctx.stroke();
+
+      ctx.fillStyle = "#fff3bf";
+      ctx.fillRect(-3, -7, 4, 14);
+      ctx.restore();
+    }
+  }
+
+  function drawMushrooms() {
+    for (const m of gameState.mushrooms) {
+      if (!m.active) continue;
+      ctx.save();
+      ctx.translate(m.x, m.y);
+
+      ctx.fillStyle = "#fff9db";
+      ctx.fillRect(-9, 0, 18, 15);
+
+      ctx.fillStyle = "#fa5252";
+      ctx.beginPath();
+      ctx.arc(0, 0, m.r, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(-7, -7, 4.5, 0, Math.PI * 2);
+      ctx.arc(7, -7, 4.5, 0, Math.PI * 2);
+      ctx.arc(0, -13, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
+
+  function drawQuestionBoxes() {
+    for (const qb of gameState.qBoxes) {
+      const bounceOffset = Math.sin(qb.bounce * Math.PI) * 12;
+      const y = qb.y - bounceOffset;
+
+      ctx.save();
+      ctx.fillStyle = qb.answered ? "#868e96" : "#fcc419";
+      ctx.fillRect(qb.x, y, qb.size, qb.size);
+
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = qb.answered ? "#495057" : "#b36b00";
+      ctx.strokeRect(qb.x, y, qb.size, qb.size);
+
+      ctx.fillStyle = qb.answered ? "#adb5bd" : "#fff3bf";
+      const pad = 5;
+      ctx.fillRect(qb.x + pad, y + pad, 4, 4);
+      ctx.fillRect(qb.x + qb.size - pad - 4, y + pad, 4, 4);
+      ctx.fillRect(qb.x + pad, y + qb.size - pad - 4, 4, 4);
+      ctx.fillRect(qb.x + qb.size - pad - 4, y + qb.size - pad - 4, 4, 4);
+
+      ctx.fillStyle = qb.answered ? "#ffffff" : "#4a2500";
+      ctx.font = "bold 24px Tahoma, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(qb.answered ? "✓" : "؟", qb.x + qb.size * 0.5, y + qb.size * 0.5 + 2);
+      ctx.restore();
+    }
+  }
+
+  function drawGhosts() {
+    for (const g of gameState.ghosts) {
+      if (!g.alive) continue;
+      ctx.save();
+      ctx.translate(g.x, g.y);
+
+      ctx.fillStyle = "rgba(241, 245, 249, 0.92)";
+      ctx.beginPath();
+      ctx.arc(0, -4, g.r, Math.PI, 0);
+      ctx.lineTo(g.r, g.r - 4);
+      ctx.lineTo(g.r * 0.5, g.r - 11);
+      ctx.lineTo(0, g.r - 4);
+      ctx.lineTo(-g.r * 0.5, g.r - 11);
+      ctx.lineTo(-g.r, g.r - 4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.arc(-7, -6, 3.5, 0, Math.PI * 2);
+      ctx.arc(6, -6, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(-0.5, 4, 5, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
+
+  function drawDragon(dr) {
+    ctx.save();
+    ctx.translate(dr.x, dr.y);
+
+    ctx.fillStyle = "#2f9e44";
+    ctx.beginPath();
+    ctx.roundRect(10, 14, 62, 54, 16);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffd43b";
+    ctx.beginPath();
+    ctx.roundRect(14, 24, 34, 36, 10);
+    ctx.fill();
+
+    ctx.fillStyle = "#37b24d";
+    ctx.beginPath();
+    ctx.roundRect(-8, 6, 44, 32, 10);
+    ctx.fill();
+
+    ctx.fillStyle = "#f8f9fa";
+    ctx.beginPath();
+    ctx.moveTo(14, 6);
+    ctx.lineTo(8, -10);
+    ctx.lineTo(22, 6);
+    ctx.fill();
+
+    ctx.fillStyle = "#ff2a2a";
+    ctx.beginPath();
+    ctx.arc(6, 18, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#e8590c";
+    for (let sx = 24; sx <= 58; sx += 14) {
+      ctx.beginPath();
+      ctx.moveTo(sx, 14);
+      ctx.lineTo(sx + 6, 2);
+      ctx.lineTo(sx + 12, 14);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.fillRect(10, -22, 64, 8);
+    ctx.fillStyle = "#ff4d4d";
+    ctx.fillRect(10, -22, 64 * (dr.hp / 2), 8);
+
+    ctx.restore();
+  }
+
+  function drawFireballs() {
+    for (const fb of gameState.fireballs) {
+      ctx.save();
+      ctx.translate(fb.x, fb.y);
+      ctx.fillStyle = "#ff5900";
+      ctx.beginPath();
+      ctx.arc(0, 0, fb.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffd43b";
+      ctx.beginPath();
+      ctx.arc(-2, -2, fb.r * 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function drawCastle(c) {
+    ctx.save();
+    ctx.translate(c.x, c.y);
+
+    ctx.fillStyle = "#adb5bd";
+    ctx.fillRect(0, 20, c.w, c.h - 20);
+    ctx.strokeStyle = "#495057";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(0, 20, c.w, c.h - 20);
+
+    ctx.fillStyle = "#ced4da";
+    for (let bx = 0; bx < c.w; bx += 30) {
+      ctx.fillRect(bx, 6, 18, 16);
+    }
+
+    ctx.fillStyle = "#343a40";
+    ctx.beginPath();
+    ctx.arc(c.w * 0.5, c.h - 45, 28, Math.PI, 0);
+    ctx.lineTo(c.w * 0.5 + 28, c.h);
+    ctx.lineTo(c.w * 0.5 - 28, c.h);
+    ctx.closePath();
+    ctx.fill();
+
+    const flagWave = Math.sin(gameState.time * 7) * 5;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(c.w * 0.5, 6);
+    ctx.lineTo(c.w * 0.5, -44);
+    ctx.stroke();
+
+    ctx.fillStyle = "#2ecc71";
+    ctx.beginPath();
+    ctx.moveTo(c.w * 0.5, -44);
+    ctx.lineTo(c.w * 0.5 + 34, -34 + flagWave);
+    ctx.lineTo(c.w * 0.5, -22);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawMario(p) {
+    if (p.invuln > 0 && Math.floor(gameState.time * 18) % 2 === 0) return;
+
+    const scale = p.big ? 1.24 : 1.0;
+    const stride = p.onGround ? Math.sin(p.runFrame) * 7 : 4;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.scale(scale * (p.facing || 1), scale);
+
+    ctx.fillStyle = "#5c2e0e";
+    ctx.fillRect(-13 + stride, -8, 12, 8);
+    ctx.fillRect(2 - stride, -8, 12, 8);
+
+    ctx.fillStyle = "#1c7ed6";
+    ctx.fillRect(-12, -24, 24, 17);
+
+    ctx.fillStyle = "#e03131";
+    ctx.fillRect(-13, -36, 26, 14);
+
+    ctx.fillStyle = "#ffd43b";
+    ctx.fillRect(-7, -21, 4, 4);
+    ctx.fillRect(4, -21, 4, 4);
+
+    ctx.fillStyle = "#ffccd5";
+    ctx.beginPath();
+    ctx.arc(0, -45, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#4a2500";
+    ctx.fillRect(2, -41, 11, 4);
+
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(5, -48, 3.5, 4.5);
+
+    ctx.fillStyle = "#e03131";
+    ctx.beginPath();
+    ctx.arc(0, -50, 14, Math.PI, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(-14, -52, 31, 5);
+
+    ctx.restore();
+  }
+
+  function drawParticlesAndTexts() {
+    for (const pt of gameState.particles) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+      ctx.fillStyle = pt.color;
+      ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
+      ctx.restore();
+    }
+
+    for (const ft of gameState.floatingTexts) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.life);
+      ctx.fillStyle = ft.color;
+      ctx.font = "bold 17px Tahoma, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    }
+  }
+
+  function drawStageBanner() {
+    ctx.save();
+    const alpha = Math.min(1, gameState.bannerTimer);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+    ctx.beginPath();
+    ctx.roundRect(canvas.width * 0.5 - 230, 32, 460, 48, 14);
+    ctx.fill();
+
+    ctx.strokeStyle = "#ffd43b";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffd43b";
+    ctx.font = "bold 20px Tahoma, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(gameState.bannerText, canvas.width * 0.5, 56);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 7. حلقة التنفيذ الرئيسية وأزرار التحكم والتفاعل
+  // =========================================================================
+  let lastTimestamp = performance.now();
+  function gameLoop(now) {
+    const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+    lastTimestamp = now;
+
+    updateGame(dt);
+    renderGame();
+
+    requestAnimationFrame(gameLoop);
+  }
+
+  function startGame() {
+    sound.ensureContext();
+    document.getElementById("startOverlay").classList.add("hidden");
+    document.getElementById("pauseOverlay").classList.add("hidden");
+    document.getElementById("victoryOverlay").classList.add("hidden");
+    document.getElementById("questionOverlay").classList.add("hidden");
+    resetAllGame();
+    gameState.phase = "playing";
+    document.getElementById("btnPause").disabled = false;
+    sound.startBgm();
+  }
+
+  function togglePause() {
+    if (gameState.phase === "playing") {
+      gameState.phase = "paused";
+      sound.stopBgm();
+      document.getElementById("pauseOverlay").classList.remove("hidden");
+      document.getElementById("btnPause").textContent = "▶️ استئناف";
+    } else if (gameState.phase === "paused") {
+      gameState.phase = "playing";
+      document.getElementById("pauseOverlay").classList.add("hidden");
+      document.getElementById("btnPause").textContent = "⏸️ إيقاف مؤقت";
+      sound.startBgm();
+    }
+  }
+
+  document.getElementById("btnStartTop").addEventListener("click", startGame);
+  document.getElementById("btnStartModal").addEventListener("click", startGame);
+  document.getElementById("btnRestart").addEventListener("click", startGame);
+  document.getElementById("btnRestartPause").addEventListener("click", startGame);
+  document.getElementById("btnPlayAgainEnd").addEventListener("click", startGame);
+  document.getElementById("btnPause").addEventListener("click", togglePause);
+  document.getElementById("btnResume").addEventListener("click", togglePause);
+
+  document.getElementById("btnSound").addEventListener("click", () => {
+    const enabled = sound.toggle();
+    document.getElementById("btnSound").textContent = enabled ? "🔊 الصوت" : "🔇 مكتوم";
+  });
+
+  function setMoveInput(dir, active) {
+    gameState.input[dir] = active;
+  }
+
+  function updateModeButton() {
+    const modeBtn = document.getElementById("btnModeToggle");
+    if (!modeBtn) return;
+    modeBtn.textContent = gameState.autoMode ? "🤖 وضع: تلقائي" : "🕹️ وضع: يدوي";
+  }
+
+  document.getElementById("btnModeToggle").addEventListener("click", () => {
+    gameState.autoMode = !gameState.autoMode;
+    updateModeButton();
+  });
+
+  const btnLeft = document.getElementById("btnMoveLeft");
+  const btnRight = document.getElementById("btnMoveRight");
+  const btnJumpPad = document.getElementById("btnJumpPad");
+
+  btnLeft.addEventListener("pointerdown", () => setMoveInput("left", true));
+  btnLeft.addEventListener("pointerup", () => setMoveInput("left", false));
+  btnLeft.addEventListener("pointerleave", () => setMoveInput("left", false));
+  btnLeft.addEventListener("pointercancel", () => setMoveInput("left", false));
+
+  btnRight.addEventListener("pointerdown", () => setMoveInput("right", true));
+  btnRight.addEventListener("pointerup", () => setMoveInput("right", false));
+  btnRight.addEventListener("pointerleave", () => setMoveInput("right", false));
+  btnRight.addEventListener("pointercancel", () => setMoveInput("right", false));
+
+  btnJumpPad.addEventListener("pointerdown", () => {
+    if (gameState.phase === "playing") triggerJump();
+  });
+
+  window.addEventListener("keydown", e => {
+    if (gameState.phase !== "playing") return;
+    if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+      e.preventDefault();
+      triggerJump();
+    } else if (e.code === "ArrowRight" || e.code === "KeyD") {
+      e.preventDefault();
+      setMoveInput("right", true);
+    } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
+      e.preventDefault();
+      setMoveInput("left", true);
+    }
+  });
+
+  window.addEventListener("keyup", e => {
+    if (e.code === "ArrowRight" || e.code === "KeyD") {
+      setMoveInput("right", false);
+    } else if (e.code === "ArrowLeft" || e.code === "KeyA") {
+      setMoveInput("left", false);
+    }
+  });
+
+  canvas.addEventListener("pointerdown", () => {
+    if (gameState.phase === "playing") {
+      triggerJump();
+    }
+  });
+
+  updateModeButton();
+
+  loadStage(1);
+  requestAnimationFrame(gameLoop);
+})();
+</script>
+</body>
+</html>
